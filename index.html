@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Logicbase Software & Educational Services</title>
+  <meta name="color-scheme" content="light dark" />
+  <title>Logicbase Software &amp; 1-to-1 Practical Coaching</title>
   <link rel="icon" type="image/png" href="logicbase-logo.png" />
-  <meta name="description" content="Logicbase delivers dependable software engineering and practical tech education. Custom web & backend builds, secure deployments, and career-focused learning—including strategic board games for critical thinking." />
-  <meta property="og:title" content="Logicbase — Software Engineering & Tech Education" />
-  <meta property="og:description" content="Dependable software builds and real-world tech training. Custom engineering, bootcamps, and strategic learning programs." />
+  <meta name="description" content="Logicbase delivers dependable software engineering and strictly 1-to-1 hands-on, lab-first tech coaching in Cybersecurity, Networking, ISC2 CC Prep, and Chess &amp; Strategic Board Games." />
+  <meta property="og:title" content="Logicbase — Software Engineering &amp; 1-to-1 Hands-On Cyber Coaching" />
+  <meta property="og:description" content="Dependable software builds and lab-first 1-to-1 coaching in Cybersecurity, Networking, ISC2 CC prep, and strategic board games—zero group cohorts." />
   <meta property="og:image" content="https://baselogic.dev/logicbase-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,73 +17,73 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <header class="nav-shell">
     <div class="container nav">
       <div class="brand">
-        <img src="logicbase-logo.png" alt="Logicbase Logo" class="brand-logo" />
-        <span class="sr-only">Logicbase Software & Education</span>
+        <a href="#hero" aria-label="Logicbase Home">
+          <img src="logicbase-logo.png" alt="Logicbase Logo" class="brand-logo" />
+        </a>
+        <span class="sr-only">Logicbase Software &amp; 1-to-1 Education</span>
       </div>
 
-      <!-- Mobile menu toggle (shown on small screens) -->
-      <button class="nav-toggle" aria-label="Toggle menu">
+      <button type="button" class="nav-toggle" aria-label="Toggle menu">
         <span></span><span></span><span></span>
       </button>
 
-      <!-- Simple single-page navigation. Edit link text/targets freely. -->
       <nav class="nav-links" aria-label="Main Navigation">
         <a href="#hero">Home</a>
         <a href="#about">About</a>
         <a href="#software">Software</a>
-        <a href="#education">Education</a>
-
-        <a href="#why">Why Me</a>
+        <a href="#education">1-to-1 Courses</a>
+        <a href="track-selector.html">Track Matcher</a>
         <a href="#contact">Contact</a>
-        <a class="btn btn-ghost" href="#contact">Learn With Me</a>
+        <a class="btn btn-ghost" href="#education">Start 1-to-1 Trial</a>
         <a class="pill pill-primary" href="#contact">Hire Me</a>
-        <button id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <section id="hero" class="hero section">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <p class="eyebrow">Software Engineering + Tech Education</p>
-          <h1>Software that ships. Teaching that sticks.</h1>
-          <p class="lede">One business. Two equally core offerings: custom software and practical tech training. I engineer reliable systems for businesses and teach the skills to run them. Secure cloud deployments, clean code, real-world bootcamps, mentorship, and strategic learning tools—all built with the same standard of rigor and clarity.</p>
+          <p class="eyebrow">Software Engineering + 1-to-1 Lab-First Coaching</p>
+          <h1>Software that ships. Hands-on coaching that sticks.</h1>
+          <p class="lede">One business. Two equally core offerings: dependable custom software for teams, and strictly <strong>1-to-1, lab-first education</strong> with zero passive slide lectures and zero crowded groups. From practical <strong>Cybersecurity, Networking &amp; Linux</strong> coaching to <strong>Chess &amp; Strategic Board Games</strong>, every learner drives real work live.</p>
 
           <div class="cta">
-            <a class="btn btn-primary" href="#contact">Hire Me</a>
-            <a class="btn btn-ghost" href="#services">Learn With Me</a>
+            <a class="btn btn-primary" href="#education">Explore Cybersecurity &amp; Courses</a>
+            <a class="btn btn-ghost" href="#contact">Book a 45-Min Trial / Project Call</a>
           </div>
 
           <div class="hero-meta">
-            <span>Custom software delivery</span>
-            <span class="badge-orange">Board games & critical thinking</span>
-            <span>Career-focused education</span>
-            <span class="badge-orange">Security-first mindset</span>
+            <span>100% Hands-on &amp; lab-first</span>
+            <span class="badge-orange">Strictly 1-to-1 coaching</span>
+            <span>Free local security labs</span>
+            <span class="badge-orange">Chess &amp; strategic thinking</span>
           </div>
         </div>
 
         <div class="hero-visual reveal">
           <div class="glass card">
-            <p class="tag" style="color: var(--primary);">🟢 Available</p>
-            <h3>Accepting New Projects</h3>
-            <p class="small">Currently taking on custom software builds and open for 1-on-1 mentorship students.</p>
+            <p class="tag" style="color: var(--primary);">🟢 Available Now</p>
+            <h3>Open for Software &amp; 1-to-1 Students</h3>
+            <p class="small">Accepting custom backend/web builds and onboarding 1-to-1 learners for hands-on Cybersecurity (Beginners, Uni &amp; ISC2 CC) and Chess.</p>
             <div class="cta" style="margin-top:10px">
-              <a href="#contact" class="link">Let's talk →</a>
+              <a href="track-selector.html" class="link">Find your Cyber Track &rarr;</a>
             </div>
           </div>
 
-          <!-- Replace stats anytime; they are just credibility placeholders. -->
           <div class="stats">
             <div>
-              <p class="stat">99.9%</p>
-              <p class="small">Uptime targets for production systems</p>
+              <p class="stat">100%</p>
+              <p class="small">Live 1-to-1 instruction — zero group lectures</p>
             </div>
             <div>
-              <p class="stat stat-text">One-on-one instruction since 2015</p>
+              <p class="stat stat-text">Teaching 1-on-1 since 2015</p>
             </div>
           </div>
         </div>
@@ -93,23 +94,23 @@
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">About Logicbase</p>
-          <h2>I build dependable software and empower people to master it.</h2>
-          <p>Logicbase is a software engineering studio and education partner. I design, build, and ship secure web and backend systems while teaching the skills and processes that keep them running. I serve clients and learners across time zones with a focus on clarity, reliability, and measurable outcomes.</p>
-          <p>From automation tools to hands-on bootcamps and career-focused mentorship, I apply one principle: engineering excellence paired with practical, real-world teaching. Both software and education carry the same standard—no shortcuts.</p>
+          <h2>I build dependable software and teach people how systems truly work.</h2>
+          <p>Logicbase is a software engineering studio and 1-to-1 coaching practice. I design, build, and ship secure web and backend systems while teaching learners directly over live two-way screen share—with no shortcuts and no rushed group classes.</p>
+          <p>Every cybersecurity and technical lesson is built around real offline labs: packet captures, system logs, certificates, SQLite databases, Kali Linux, Wireshark, and Cisco Packet Tracer—plus an offline Student Pack after every class so progress keeps compounding between calls.</p>
         </div>
 
         <div class="pillars reveal">
           <div class="pillar">
-            <h3>Global outlook</h3>
-            <p>Remote-first collaboration and delivery for clients and cohorts worldwide.</p>
+            <h3>Lab-first, never textbook-dry</h3>
+            <p>You never sit watching slides for 90 minutes. We teach the mental model in plain English, then put you in the driver's seat live on screen.</p>
           </div>
           <div class="pillar">
-            <h3>Mission-driven</h3>
-            <p>Software that solves real problems and education that launches careers.</p>
+            <h3>Strictly 1-to-1 pace</h3>
+            <p>Zero group crowds—every session adapts to your exact starting level, university module, or certification timeline.</p>
           </div>
           <div class="pillar">
-            <h3>Security-minded</h3>
-            <p>Secure by default—from architecture to deployment to ongoing support.</p>
+            <h3>100% Free Local Tooling</h3>
+            <p>No extra monthly lab subscriptions required. Everything runs safely on your own laptop with step-by-step offline packs.</p>
           </div>
         </div>
       </div>
@@ -119,40 +120,40 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="eyebrow">My Services</p>
-          <h2>Two tracks, one standard of quality.</h2>
-          <p class="lede">Custom software engineering for businesses and career-focused learning for individuals.</p>
+          <h2>Two pillars, one standard of craft.</h2>
+          <p class="lede">Custom software engineering for businesses and strictly 1-to-1 lab coaching for individuals.</p>
         </div>
 
         <div class="services-grid">
           <div class="service-card reveal">
             <div class="card-head">
               <p class="tag">Software Engineering</p>
-              <h3>Build & scale your systems</h3>
+              <h3>Build &amp; scale your systems</h3>
             </div>
             <ul>
-              <li>Custom web & backend development</li>
-              <li>API design & integration</li>
-              <li>Automation & internal tools</li>
-              <li>Cloud deployment & support</li>
+              <li>Custom web &amp; backend development</li>
+              <li>API design &amp; integration</li>
+              <li>Automation &amp; internal tools</li>
+              <li>Cloud deployment &amp; support</li>
               <li>Secure, scalable systems</li>
             </ul>
-            <a class="link" href="#contact">Start a project →</a>
+            <a class="link" href="#contact">Start a project &rarr;</a>
           </div>
 
           <div class="service-card reveal">
             <div class="card-head">
-              <p class="tag">Education & Tech Training</p>
-              <h3>Teach, mentor, and launch careers</h3>
+              <p class="tag">1-to-1 Coaching &amp; Labs</p>
+              <h3>Personalised mastery that transfers</h3>
             </div>
             <ul>
-              <li>Hands-on bootcamps & workshops</li>
-              <li>Python, backend, and modern web stack</li>
-              <li>Strategic board games for critical thinking</li>
-              <li>1-on-1 mentorship & career guidance</li>
-              <li>Interview prep & portfolio reviews</li>
-              <li>Educational technology solutions</li>
+              <li>Cybersecurity, Networking &amp; Linux (Beginner to Practitioner)</li>
+              <li>Dedicated 23-session ISC2 CC exam prep path</li>
+              <li>University &amp; college technical module support</li>
+              <li>Chess, Scrabble &amp; children's digital foundations</li>
+              <li>Offline cheat sheets, real lab artifacts &amp; interactive quizzes</li>
+              <li>Portfolio capstone review &amp; mock interviews</li>
             </ul>
-            <a class="link" href="#contact">Join a cohort →</a>
+            <a class="link" href="#education">Explore 1-to-1 courses &rarr;</a>
           </div>
         </div>
       </div>
@@ -162,18 +163,18 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="eyebrow">Software Engineering</p>
-          <h2>Software Development & Product Delivery</h2>
+          <h2>Software Development &amp; Product Delivery</h2>
           <p class="lede">I architect, build, and scale secure web and backend systems that your team can trust.</p>
         </div>
 
         <div class="track-grid">
           <div class="track-card reveal">
             <div class="game-icon">🧱</div>
-            <h3>Web & Backend</h3>
+            <h3>Web &amp; Backend</h3>
             <p>Modern, maintainable applications with clean architectures and clear boundaries.</p>
             <ul class="feature-benefits">
-              <li>API-first design & documentation</li>
-              <li>Reliable data layers & caching</li>
+              <li>API-first design &amp; documentation</li>
+              <li>Reliable data layers &amp; caching</li>
               <li>Performance-focused builds</li>
               <li>Observability baked in</li>
             </ul>
@@ -181,42 +182,43 @@
 
           <div class="track-card reveal">
             <div class="game-icon">🔗</div>
-            <h3>APIs & Integrations</h3>
+            <h3>APIs &amp; Integrations</h3>
             <p>Connect your product to the tools you use—securely and efficiently.</p>
             <ul class="feature-benefits">
               <li>REST/GraphQL endpoints</li>
-              <li>Third‑party integrations</li>
-              <li>Automation & internal tools</li>
-              <li>Versioning & backwards compatibility</li>
+              <li>Third-party integrations</li>
+              <li>Automation &amp; internal tools</li>
+              <li>Versioning &amp; backwards compatibility</li>
             </ul>
           </div>
 
           <div class="track-card reveal">
             <div class="game-icon">☁️</div>
-            <h3>Cloud & DevOps</h3>
+            <h3>Cloud &amp; DevOps</h3>
             <p>From CI/CD to infrastructure as code—deploy with confidence.</p>
             <ul class="feature-benefits">
               <li>Secure cloud deployments</li>
-              <li>Automated testing & pipelines</li>
-              <li>Scaling & reliability practices</li>
-              <li>Cost & performance tuning</li>
+              <li>Automated testing &amp; pipelines</li>
+              <li>Scaling &amp; reliability practices</li>
+              <li>Cost &amp; performance tuning</li>
             </ul>
           </div>
-            <div class="track-card reveal">
-              <div class="game-icon">📚</div>
-              <h3>EdTech Solutions</h3>
-              <p>Tools and platforms that make learning, tracking, and assessment seamless.</p>
-              <ul class="feature-benefits">
-                <li>Learning management systems (LMS)</li>
-                <li>Digital assessment & quizzing</li>
-                <li>Learning analytics & dashboards</li>
-                <li>Content authoring tools</li>
-              </ul>
-            </div>
+
+          <div class="track-card reveal">
+            <div class="game-icon">📚</div>
+            <h3>EdTech Solutions</h3>
+            <p>Tools and platforms that make learning, tracking, and assessment seamless.</p>
+            <ul class="feature-benefits">
+              <li>Custom course &amp; lab workbenches</li>
+              <li>Offline-ready digital assessments</li>
+              <li>Learning analytics &amp; gradebooks</li>
+              <li>Content authoring tools</li>
+            </ul>
+          </div>
         </div>
 
         <div class="track-cta reveal">
-          <h3>Production‑grade from day one</h3>
+          <h3>Production-grade from day one</h3>
           <p class="lede">I combine strong software engineering fundamentals with measurable delivery. The result: systems that are secure, observable, and easy to evolve.</p>
           <a class="btn btn-primary" href="#contact">Start Your Project</a>
         </div>
@@ -224,30 +226,141 @@
     </section>
 
     <section id="education" class="section education-section">
-      <div class="container">
+      <div class="container" id="courses">
         <div class="section-header reveal">
-          <p class="eyebrow eyebrow-orange">Tech Education</p>
-          <h2>Learning for Every Stage</h2>
-          <p class="lede">From children discovering logical thinking to professionals building careers. Teaching tailored to your level, goals, and learning pace.</p>
+          <p class="eyebrow eyebrow-orange">1-to-1 Course Catalogue</p>
+          <h2>Strictly 1-to-1. Built Around Real Labs.</h2>
+          <p class="lede">Zero group cohorts—only private coaching tailored to your level, laptop, and goals across Cybersecurity, Chess &amp; Board Games, and upcoming Software Engineering courses.</p>
         </div>
 
-        <!-- CHILDREN & BEGINNERS TRACK -->
-        <div id="education-children" class="education-track reveal">
+        <!-- FLAGSHIP COURSE: CYBERSECURITY, NETWORKING & LINUX -->
+        <div id="cybersecurity" class="education-track course-flagship reveal">
           <div class="track-header">
-            <h3>Children & Beginners</h3>
-            <p class="track-subtitle">Chess, problem-solving, computer skills, and coding fundamentals for learners ages 6+</p>
+            <span class="status-badge available">Available Now &middot; Strictly 1-to-1 &middot; Lab-First</span>
+            <h3>Cybersecurity, Networking &amp; Linux Coaching</h3>
+            <p class="track-subtitle">Go from zero technical background (or university IT fundamentals) to practical cybersecurity readiness through guided live labs on Kali Linux, Wireshark, Cisco Packet Tracer, OpenSSL, Bash/Python, and real attack telemetry.</p>
           </div>
 
-          <!-- Chess & Scrabble Subsection -->
-          <div id="chess-scrabble" class="education-subsection reveal">
-            <h4 class="subsection-title">Strategic Board Games</h4>
+          <div class="rhythm-strip">
+            <div class="rhythm-step">
+              <strong>1. See It Clearly</strong>
+              <span>Plain-English analogy &amp; visual diagram first—zero jargon overload.</span>
+            </div>
+            <div class="rhythm-step">
+              <strong>2. Watch It Live</strong>
+              <span>Short live demo inspecting real packets, logs, certificates, or SQL queries.</span>
+            </div>
+            <div class="rhythm-step">
+              <strong>3. Drive the Lab</strong>
+              <span>You share your screen and run every tool yourself while coached 1-to-1.</span>
+            </div>
+            <div class="rhythm-step">
+              <strong>4. Practise Solo</strong>
+              <span>Keep a branded PDF cheat sheet, offline lab files &amp; interactive quiz after class.</span>
+            </div>
+          </div>
+
+          <div class="track-grid">
+            <div class="track-card">
+              <div class="game-icon">🛡️</div>
+              <h3>Zero-to-Practitioner Tracks (7 Branches)</h3>
+              <p>Shared 59-session Core (Foundations, OS, Networking, Linux, Windows/AD, Python, Crypto, SIEM &amp; IR) plus your chosen career specialisation &amp; portfolio capstone (72–81 sessions).</p>
+              <ul class="feature-benefits">
+                <li>SOC Analyst &amp; Threat Hunter (<code>SOC</code>)</li>
+                <li>Digital Forensics &amp; IR (<code>DFIR</code>)</li>
+                <li>Network Security Engineer (<code>NET</code>)</li>
+                <li>Penetration Testing (<code>PEN</code>) &amp; AppSec (<code>APPSEC</code>)</li>
+                <li>Cloud/DevSecOps (<code>CLD</code>) &amp; GRC (<code>GRC</code>)</li>
+              </ul>
+            </div>
+
+            <div class="track-card">
+              <div class="game-icon">🎯</div>
+              <h3>Dedicated ISC2 CC Exam Prep</h3>
+              <p>Instead of cramming flashcards, follow a cherry-picked <strong>23-session path</strong> covering 100% of all 5 ISC2 CC exam domains with practical labs (+7 optional beginner sessions).</p>
+              <ul class="feature-benefits">
+                <li>Domain 1: Security Principles, Governance &amp; Risk (26%)</li>
+                <li>Domain 2: BC/DR &amp; Incident Response (10%)</li>
+                <li>Domain 3: Access Controls &amp; Zero Trust (22%)</li>
+                <li>Domain 4: Network Defence (24%) &amp; Domain 5: SecOps (18%)</li>
+                <li>Full credit if you upgrade to a career track later</li>
+              </ul>
+            </div>
+
+            <div class="track-card">
+              <div class="game-icon">🖥️</div>
+              <h3>University &amp; Targeted Lab Coaching</h3>
+              <p>Stuck on IPv4 subnetting, Wireshark packet captures, Cisco Packet Tracer topologies, Linux permissions, or cryptography assignments? Book flexible 60m or 90m 1-to-1 sessions.</p>
+              <ul class="feature-benefits">
+                <li>100% free local tooling—no paid cloud sandboxes</li>
+                <li>Realistic logs, <code>.pcap</code> traces, certs &amp; SQLite labs</li>
+                <li>Step-by-step live debugging over screen share</li>
+                <li>Flexible 5-hour packs &amp; module-by-module pacing</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Public Downloads & Interactive Tools -->
+          <div id="cyber-resources" class="education-subsection">
+            <h4 class="subsection-title">Free Public Guides, Syllabi &amp; Interactive Track Matcher</h4>
+            <div class="downloads-grid">
+              <a class="download-card" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">
+                <span class="dl-tag">PDF Guide &middot; 3 Pages</span>
+                <strong>Programme &amp; Pricing Guide</strong>
+                <span class="small">Full 5-tier breakdown, flexible bundles, monthly pacing &amp; transparent track totals.</span>
+                <span class="link">Download / View PDF &rarr;</span>
+              </a>
+
+              <a class="download-card" href="downloads/00_Roadmaps_Overview.pdf" target="_blank" rel="noopener">
+                <span class="dl-tag">PDF Roadmap &middot; Visual Tree</span>
+                <strong>All 8 Career Tracks Overview</strong>
+                <span class="small">Visual branching chart comparing Core, Specialisations, Capstone hours &amp; timelines.</span>
+                <span class="link">Download / View PDF &rarr;</span>
+              </a>
+
+              <a class="download-card" href="downloads/09_ISC2_CC_Exam_Prep_Path.pdf" target="_blank" rel="noopener">
+                <span class="dl-tag">PDF Syllabus &middot; 23 Sessions</span>
+                <strong>ISC2 CC Exam Prep Path</strong>
+                <span class="small">Exact cherry-picked labs mapped 100% to all 5 official ISC2 CC exam domains.</span>
+                <span class="link">Download / View PDF &rarr;</span>
+              </a>
+
+              <a class="download-card download-highlight" href="track-selector.html">
+                <span class="dl-tag">Interactive Web Tool &middot; 2 Mins</span>
+                <strong>Find Your Ideal Cyber Track</strong>
+                <span class="small">Answer 12 scenario questions online to see your #1 compatible track &amp; printable summary.</span>
+                <span class="link">Launch Track Matcher &rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="education-cta">
+            <h4>Experience a real session first: Book a 45-Minute Hands-On Trial</h4>
+            <p>Zero installs required on the trial call—you will share your screen, solve a real 3-clue beginner cyber investigation yourself, see exactly how every normal LogicBase class works, and leave with a custom study plan.</p>
+            <div class="cta" style="justify-content: center;">
+              <a class="btn btn-accent" href="https://wa.me/+2347069032691?text=Hi%20Adewale%2C%20I%27d%20like%20to%20book%20a%2045-minute%20hands-on%20Cybersecurity%20Trial%20Session." target="_blank" rel="noreferrer">Book 45-Min Trial on WhatsApp</a>
+              <a class="btn btn-primary" href="track-selector.html">Take Track Matcher First</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PILLAR 2: CHESS, BOARD GAMES & CHILDREN'S FOUNDATIONS (PRESERVED 1-TO-1) -->
+        <div id="education-children" class="education-track reveal">
+          <div class="track-header">
+            <span class="status-badge available">Available Now &middot; Strictly 1-to-1</span>
+            <h3>Chess, Board Games &amp; Young Learners (Ages 6+)</h3>
+            <p class="track-subtitle">One-on-one strategic thinking, chess coaching, Scrabble skills, digital literacy, and beginner coding—paced individually with regular parent progress updates.</p>
+          </div>
+
+          <div id="chess-scrabble" class="education-subsection">
+            <h4 class="subsection-title">Strategic Board Games (1-to-1 Coaching Since 2015)</h4>
             <div class="track-grid">
               <div class="track-card">
                 <div class="game-icon">♟️</div>
                 <h3>Chess Mastery</h3>
                 <p>Learn tactical thinking, pattern recognition, and long-term strategic planning through the timeless game of chess.</p>
                 <ul class="feature-benefits">
-                  <li>Opening principles & strategies</li>
+                  <li>Opening principles &amp; strategies</li>
                   <li>Middle game tactics</li>
                   <li>Endgame techniques</li>
                   <li>Tournament preparation</li>
@@ -259,7 +372,7 @@
                 <h3>Scrabble Skills</h3>
                 <p>Master vocabulary, word strategy, and quick decision-making. Scrabble develops linguistic fluency and competitive thinking.</p>
                 <ul class="feature-benefits">
-                  <li>Word building & vocabulary</li>
+                  <li>Word building &amp; vocabulary</li>
                   <li>Strategic tile placement</li>
                   <li>Pattern recognition</li>
                   <li>Tournament play</li>
@@ -268,150 +381,92 @@
             </div>
           </div>
 
-          <!-- Computer Skills Subsection -->
-          <div id="computer-skills-children" class="education-subsection reveal">
-            <h4 class="subsection-title">Computer Skills for Children</h4>
+          <div id="computer-skills-children" class="education-subsection">
+            <h4 class="subsection-title">Digital Foundations &amp; Coding for Children</h4>
             <div class="track-grid">
               <div class="track-card">
                 <div class="game-icon">💻</div>
-                <h3>Digital Foundations</h3>
-                <p>Build confidence with computers, operating systems, and everyday digital tools.</p>
+                <h3>Digital Foundations &amp; Typing</h3>
+                <p>Build real confidence with computers, file systems, online safety, touch typing, and productivity tools.</p>
                 <ul class="feature-benefits">
-                  <li>Computer basics & file systems</li>
-                  <li>Web browsing & online resources</li>
-                  <li>Email & communication tools</li>
-                  <li>Productivity apps (docs, spreadsheets)</li>
-                </ul>
-              </div>
-
-              <div class="track-card">
-                <div class="game-icon">⌨️</div>
-                <h3>Typing & Digital Literacy</h3>
-                <p>Develop keyboarding skills and digital citizenship in a safe, guided environment.</p>
-                <ul class="feature-benefits">
-                  <li>Touch typing fundamentals</li>
-                  <li>Speed & accuracy practice</li>
-                  <li>Online safety & etiquette</li>
-                  <li>Creative tools (image editing, media)</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <!-- Coding for Children Subsection -->
-          <div id="coding-children" class="education-subsection reveal">
-            <h4 class="subsection-title">Coding for Children</h4>
-            <div class="track-grid">
-              <div class="track-card">
-                <div class="game-icon">🧩</div>
-                <h3>Visual Programming</h3>
-                <p>Start with block-based coding to learn logic, loops, and problem-solving without syntax stress.</p>
-                <ul class="feature-benefits">
-                  <li>Visual block-based languages (Scratch, etc.)</li>
-                  <li>Logic & flow control basics</li>
-                  <li>Game & animation creation</li>
-                  <li>Debugging & troubleshooting</li>
+                  <li>Computer basics &amp; file management</li>
+                  <li>Touch typing speed &amp; accuracy</li>
+                  <li>Online safety &amp; digital citizenship</li>
+                  <li>Everyday productivity workflows</li>
                 </ul>
               </div>
 
               <div class="track-card">
                 <div class="game-icon">🐍</div>
-                <h3>Python Fundamentals</h3>
-                <p>Graduate to real programming with Python—beginner-friendly, powerful, and used in the real world.</p>
+                <h3>Visual Logic &amp; Python Fundamentals</h3>
+                <p>Progress from visual block-based logic to real Python programming through small, rewarding hands-on builds.</p>
                 <ul class="feature-benefits">
-                  <li>Python syntax & fundamentals</li>
-                  <li>Variables, loops, conditionals</li>
-                  <li>Simple projects & games</li>
-                  <li>Build your first working program</li>
+                  <li>Loops, conditionals &amp; problem solving</li>
+                  <li>Beginner-friendly Python syntax</li>
+                  <li>Mini games &amp; interactive exercises</li>
+                  <li>Step-by-step live debugging together</li>
                 </ul>
               </div>
             </div>
           </div>
 
-          <!-- Children & Beginners CTA -->
-          <div class="education-cta reveal">
-            <h4>Learning tailored to your child's pace</h4>
-            <p>One-on-one lessons, flexible scheduling, online or in-person. Progress tracked and shared with parents. No pressure, no guaranteed outcomes—just solid learning.</p>
-            <a class="btn btn-accent" href="#contact">Start Learning</a>
+          <div class="education-cta">
+            <h4>Learning tailored to every student's pace</h4>
+            <p>Private 1-to-1 online or local sessions with clear feedback shared directly with students and parents.</p>
+            <a class="btn btn-accent" href="#contact">Book a 1-to-1 Chess or Kids Lesson</a>
           </div>
         </div>
 
-        <!-- PROFESSIONAL & TECHNICAL TRACK -->
-        <div id="education-professional" class="education-track reveal">
+        <!-- PILLAR 3: SCALABLE UPCOMING COURSES (COMING SOON · 1-TO-1) -->
+        <div id="upcoming-courses" class="education-track reveal">
           <div class="track-header">
-            <h3>Professional & Technical</h3>
-            <p class="track-subtitle">Career-focused training in modern software development, from Python to databases to security</p>
+            <span class="status-badge coming-soon">Coming Soon &middot; Strictly 1-to-1 Lab Curricula</span>
+            <h3>Upcoming Technical Courses</h3>
+            <p class="track-subtitle">Expanding the exact same lab-first, offline Student Pack model into full 1-to-1 Software Engineering and programming tracks. Register your interest for early trial access.</p>
           </div>
 
-          <div class="track-grid">
-            <div class="track-card">
-              <div class="game-icon">💻</div>
-              <h3>Bootcamps & Workshops</h3>
-              <p>Intensive, practical programs that simulate production-grade projects and real engineering workflows.</p>
+          <div class="track-grid upcoming-grid">
+            <div class="track-card upcoming-card">
+              <span class="status-badge coming-soon">Coming Soon &middot; 1-to-1</span>
+              <div class="game-icon">⚙️</div>
+              <h3>Software Engineering &amp; Backend</h3>
+              <p>Structured 1-to-1 architecture, REST APIs, SQL/PostgreSQL, Git workflows, testing, and production deployment habits.</p>
               <ul class="feature-benefits">
-                <li>Python & backend development</li>
-                <li>JavaScript & web frontend</li>
-                <li>Web APIs and databases (SQL, Postgres)</li>
-                <li>Version control, Git, and teamwork</li>
-                <li>Capstone portfolio projects</li>
+                <li>Real codebases, not toy snippets</li>
+                <li>System design &amp; database modelling</li>
+                <li>Test-driven &amp; security-first engineering</li>
               </ul>
             </div>
 
-            <div class="track-card">
-              <div class="game-icon">🧭</div>
-              <h3>Mentorship & Career Guidance</h3>
-              <p>One-on-one mentoring that translates skills into real job opportunities and career momentum.</p>
+            <div class="track-card upcoming-card">
+              <span class="status-badge coming-soon">Coming Soon &middot; 1-to-1</span>
+              <div class="game-icon">🐍</div>
+              <h3>Python Programming — Practical Mastery</h3>
+              <p>From zero coding experience to automation tools, file/API processing, data structures, and clean scripting.</p>
               <ul class="feature-benefits">
-                <li>1-on-1 technical mentoring</li>
-                <li>Interview preparation & mock interviews</li>
-                <li>Resume & LinkedIn optimization</li>
-                <li>Job search strategies & networking</li>
-                <li>Portfolio guidance & code review</li>
+                <li>Live pair-programming every session</li>
+                <li>CLI utilities, JSON/CSV &amp; web APIs</li>
+                <li>Interactive coding lab packs</li>
               </ul>
             </div>
 
-            <div class="track-card">
-              <div class="game-icon">📚</div>
-              <h3>Curriculum & EdTech</h3>
-              <p>Learning platform design and educational technology infrastructure for schools and organizations.</p>
+            <div class="track-card upcoming-card">
+              <span class="status-badge coming-soon">Coming Soon &middot; 1-to-1</span>
+              <div class="game-icon">⚡</div>
+              <h3>JavaScript &amp; Modern Web</h3>
+              <p>Semantic HTML, responsive CSS, core JavaScript, DOM mastery, async APIs, and accessible frontend engineering.</p>
               <ul class="feature-benefits">
-                <li>Project-based curriculum design</li>
-                <li>Learning management systems (LMS)</li>
-                <li>Digital assessment & online exams</li>
-                <li>Learning analytics & dashboards</li>
-                <li>Content authoring workflows</li>
+                <li>Zero framework shortcuts—master fundamentals</li>
+                <li>Interactive UI builds &amp; browser debugging</li>
+                <li>Full-stack readiness pathway</li>
               </ul>
             </div>
           </div>
 
-          <!-- Specialized Topics -->
-          <div id="specialized-topics" class="education-subsection reveal">
-            <h4 class="subsection-title">Specialized Topics & Languages</h4>
-            <div class="topics-grid">
-              <div class="topic-item">
-                <h4>C & Systems Programming</h4>
-                <p>Low-level programming, memory management, and systems-level concepts.</p>
-              </div>
-              <div class="topic-item">
-                <h4>Linux & DevOps</h4>
-                <p>Command-line mastery, server administration, Docker, and deployment automation.</p>
-              </div>
-              <div class="topic-item">
-                <h4>Cybersecurity Fundamentals</h4>
-                <p>Security principles, threat modeling, secure coding, and hands-on labs.</p>
-              </div>
-              <div class="topic-item">
-                <h4>ISC² Certified in Cybersecurity (CC) Prep</h4>
-                <p>Structured preparation for the industry-recognized cybersecurity certification exam.</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Professional Track CTA -->
-          <div class="education-cta reveal">
-            <h4>Education that maps to industry</h4>
-            <p>My programs mirror actual engineering work—repositories, code reviews, delivery cycles—so you gain confidence that transfers to the job.</p>
-            <a class="btn btn-accent" href="#contact">Join a Cohort</a>
+          <div class="education-cta">
+            <h4>Want first access or bespoke 1-to-1 coding help today?</h4>
+            <p>While the full standalone Python, JavaScript, and Software Engineering tracks are in production, targeted 1-to-1 coaching is available on request.</p>
+            <a class="btn btn-primary" href="#contact">Join the 1-to-1 Early Interest List</a>
           </div>
         </div>
       </div>
@@ -421,13 +476,11 @@
       <div class="container">
         <div class="section-header reveal">
           <p class="eyebrow eyebrow-orange">Strategic Learning</p>
-          <h2>Board Games for Critical Thinking & Problem Solving</h2>
+          <h2>Board Games for Critical Thinking &amp; Problem Solving</h2>
           <p class="lede">Develop analytical skills, strategic thinking, and decision-making through classic and modern board games.</p>
         </div>
 
         <div class="boardgames-grid">
-
-
           <div class="boardgame-card reveal">
             <div class="game-icon">🎲</div>
             <h3>Strategy Games</h3>
@@ -454,9 +507,9 @@
         </div>
 
         <div class="boardgames-cta reveal">
-          <h3>Why Board Games in Tech Education?</h3>
-          <p class="lede">Board games like chess teach the same cognitive skills essential for software engineering: breaking down complex problems, planning multiple steps ahead, recognizing patterns, and adapting strategies. These transferable skills enhance learning outcomes and prepare students for real-world technical challenges.</p>
-          <a class="btn btn-orange" href="#contact">Start Your Strategic Journey</a>
+          <h3>Why Board Games Alongside Cybersecurity &amp; Engineering?</h3>
+          <p class="lede">Chess and strategy games train the exact cognitive muscles needed in security analysis and software engineering: reading an opponent's plan, spotting hidden threats multiple moves ahead, and staying calm under pressure.</p>
+          <a class="btn btn-orange" href="#contact">Start 1-to-1 Chess Coaching</a>
         </div>
       </div>
     </section>
@@ -470,47 +523,45 @@
         <div class="reveal">
           <p class="eyebrow">Meet Adewale</p>
           <h2>Adewale</h2>
-          <p class="tag">Software Engineer &amp; Instructor</p>
-          <p>Adewale is a software engineer and educator with a passion for turning complex ideas into clear, practical lessons. He has been teaching chess and board games since 2015, later expanding into programming, computer skills, cybersecurity fundamentals, and analytical thinking. His approach centers on helping learners understand how and why things work, not just memorize answers.</p>
-          <p>With hands-on experience in software engineering, backend development, cybersecurity, and educational technology, Adewale brings real technical grounding to every lesson — and shares progress with parents along the way, so learning stays visible, not just promised. He works with children, beginners, and aspiring developers, adapting each lesson to their level, interests, and goals.</p>
-          <a class="btn btn-primary" href="#education">Explore Education →</a>
+          <p class="tag">Software Engineer &amp; 1-to-1 Educator &middot; ISC2 CC</p>
+          <p>Adewale is a software engineer, ISC2 Certified in Cybersecurity (CC) practitioner, and dedicated 1-to-1 educator who turns complex technical ideas into clear, hands-on skills. Teaching chess and strategy games privately since 2015 taught him how learners think—and why passive lectures fail.</p>
+          <p>Today he pairs software engineering experience with deeply practical, lab-first teaching across Cybersecurity, Networking, Linux, and Chess. Every 1-to-1 session puts real tools in the learner's hands, backed by custom offline workbooks so competence stays measurable.</p>
+          <a class="btn btn-primary" href="#education">Explore 1-to-1 Courses &rarr;</a>
         </div>
       </div>
     </section>
-
-
 
     <section id="why" class="section">
       <div class="container">
         <div class="section-header reveal">
           <p class="eyebrow">Why Choose Logicbase</p>
-          <h2>I ship, secure, and support.</h2>
+          <h2>Hands-on systems. Clear teaching. Zero shortcuts.</h2>
         </div>
 
         <div class="why-grid">
           <div class="why-card reveal">
-            <h3>Engineering excellence</h3>
-            <p>Architectures, code, and delivery tuned for uptime and maintainability.</p>
+            <h3>Lab-first methodology</h3>
+            <p>Real packet captures, logs, virtual topologies, and live screen-share debugging in every session.</p>
           </div>
           <div class="why-card reveal">
-            <h3>Security-first</h3>
-            <p>Threat modeling, hardening, and secure deployment practices baked in.</p>
+            <h3>Strictly 1-to-1 focus</h3>
+            <p>No crowded groups—we move at your exact pace and revisit any concept until it clicks.</p>
           </div>
           <div class="why-card reveal">
-            <h3>Practical teaching</h3>
-            <p>Hands-on labs and projects that mirror real production work.</p>
+            <h3>Free offline student packs</h3>
+            <p>Branded PDF cheat sheets, offline lab exercises, and self-check quizzes included after class.</p>
           </div>
           <div class="why-card reveal">
-            <h3>Success focus</h3>
-            <p>Measurable outcomes for clients and clear milestones for learners.</p>
+            <h3>Security-first engineering</h3>
+            <p>Production mindset grounded in threat modelling, hardening, and clean architecture.</p>
           </div>
           <div class="why-card reveal">
-            <h3>Long-term partners</h3>
-            <p>Post-launch support, iteration cycles, and mentorship that lasts.</p>
+            <h3>Zero lock-in</h3>
+            <p>Transparent module and tier options—test the fit first in a zero-install 45-minute trial.</p>
           </div>
           <div class="why-card reveal">
-            <h3>Global-ready</h3>
-            <p>Distributed collaboration, clear documentation, and timezone-aware delivery.</p>
+            <h3>Global webcam delivery</h3>
+            <p>Timezone-friendly 1-to-1 sessions locally in Nigeria and worldwide over screen share.</p>
           </div>
         </div>
       </div>
@@ -520,49 +571,51 @@
       <div class="container split">
         <div class="reveal">
           <p class="eyebrow">Contact Me</p>
-          <h2>Let’s build or learn together.</h2>
-          <p class="lede">Tell me about your project or your learning goals. I'll respond quickly.</p>
+          <h2>Book your 45-minute trial or discuss a project.</h2>
+          <p class="lede">Share your goal (Cybersecurity track, ISC2 CC, university lab help, Chess 1-to-1, upcoming Python/JS waitlist, or Software Engineering). I respond quickly.</p>
 
           <div class="contact-meta">
             <p>Email: <a href="mailto:admin@baselogic.dev">admin@baselogic.dev</a></p>
-            <!-- Replace the placeholder number with your official WhatsApp number, e.g. https://wa.me/15551234567 -->
-            <p>WhatsApp: <a href="https://wa.me/+2347069032691" target="_blank" rel="noreferrer">Chat with me</a></p>
+            <p>WhatsApp: <a href="https://wa.me/+2347069032691" target="_blank" rel="noreferrer">Chat directly on WhatsApp &rarr;</a></p>
           </div>
         </div>
 
-        <!-- Note: GitHub Pages is static; this form uses a JS placeholder submit handler. -->
         <form class="contact-form reveal" id="contact-form">
-          <label>
-            Name
-            <input type="text" name="name" placeholder="Your name" required />
-          </label>
-          <label>
-            Email
-            <input type="email" name="email" placeholder="you@example.com" required />
-          </label>
-          <label>
-            Message
-            <textarea name="message" rows="4" placeholder="Tell us about your project or learning goals" required></textarea>
-          </label>
-            <fieldset class="intent-fieldset">
-              <legend>I'm interested in:</legend>
-              <div class="intent-options">
-                <label class="intent-label">
-                  <input type="radio" name="intent" value="learning" required />
-                  <span>Learning & Education</span>
-                </label>
-                <label class="intent-label">
-                  <input type="radio" name="intent" value="software" required />
-                  <span>Software Development</span>
-                </label>
-                <label class="intent-label">
-                  <input type="radio" name="intent" value="both" required />
-                  <span>Both</span>
-                </label>
-              </div>
-            </fieldset>
+          <div>
+            <label for="contact-name">Name</label>
+            <input id="contact-name" type="text" name="name" placeholder="Your full name" autocomplete="name" required />
+          </div>
+          <div>
+            <label for="contact-email">Email</label>
+            <input id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div>
+            <label for="contact-message">Message</label>
+            <textarea id="contact-message" name="message" rows="4" placeholder="Tell me your goal (e.g., 45-min Cybersecurity trial, ISC2 CC prep, uni coursework, Chess 1-to-1, or software build)" required></textarea>
+          </div>
+          <fieldset class="intent-fieldset">
+            <legend>I'm interested in:</legend>
+            <div class="intent-options">
+              <label class="intent-label" for="intent-cyber">
+                <input id="intent-cyber" type="radio" name="intent" value="cyber" required />
+                <span>Cybersecurity, Networking &amp; ISC2 CC (45-Min Trial)</span>
+              </label>
+              <label class="intent-label" for="intent-chess">
+                <input id="intent-chess" type="radio" name="intent" value="chess" required />
+                <span>Chess, Board Games &amp; Young Learners (1-to-1)</span>
+              </label>
+              <label class="intent-label" for="intent-upcoming">
+                <input id="intent-upcoming" type="radio" name="intent" value="upcoming" required />
+                <span>Upcoming 1-to-1 Courses Waitlist (SWE / Python / JS)</span>
+              </label>
+              <label class="intent-label" for="intent-software">
+                <input id="intent-software" type="radio" name="intent" value="software" required />
+                <span>Custom Software Development Project</span>
+              </label>
+            </div>
+          </fieldset>
           <button class="btn btn-primary" type="submit">Send Message</button>
-          <p class="form-note">I respond within one business day.</p>
+          <p class="form-note" id="form-status" aria-live="polite">Strictly 1-to-1 coaching &middot; I respond within one business day.</p>
         </form>
       </div>
     </section>
@@ -571,20 +624,20 @@
   <footer class="footer">
     <div class="container footer-grid">
       <div>
-        <p class="brand-name">Logicbase Software & Educational Services</p>
-        <p class="small">Engineering excellence paired with practical teaching for a global community.</p>
+        <p class="brand-name">Logicbase Software &amp; Educational Services</p>
+        <p class="small">Dependable software engineering paired with hands-on, strictly 1-to-1 education.</p>
       </div>
 
       <div class="footer-links">
         <a href="#services">Services</a>
-
+        <a href="#education">1-to-1 Courses</a>
+        <a href="track-selector.html">Track Matcher</a>
+        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Pricing PDF</a>
         <a href="#contact">Contact</a>
       </div>
-
-
     </div>
 
-    <p class="small copyright">© 2026 Logicbase. All rights reserved.</p>
+    <p class="small copyright">&copy; 2026 Logicbase. All rights reserved.</p>
   </footer>
 
   <script src="script.js"></script>

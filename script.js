@@ -1,8 +1,10 @@
-// Smooth scrolling for anchor links (keeps GitHub Pages friendly)
+// Smooth scrolling for anchor links
 const navLinks = document.querySelectorAll('a[href^="#"]');
 navLinks.forEach((link) => {
   link.addEventListener('click', (e) => {
-    const target = document.querySelector(link.getAttribute('href'));
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    const target = document.querySelector(href);
     if (target) {
       e.preventDefault();
       target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -22,7 +24,6 @@ if (navToggle && navMenu) {
     navToggle.setAttribute('aria-expanded', expanded);
   });
 
-  // Close mobile menu after selection
   navMenu.addEventListener('click', (event) => {
     if (event.target.tagName === 'A' && navMenu.classList.contains('open')) {
       navMenu.classList.remove('open');
@@ -35,96 +36,116 @@ if (navToggle && navMenu) {
 const sections = document.querySelectorAll('section');
 const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
 
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      // Fade in animations
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-        
-        // Active nav state
-        const id = entry.target.getAttribute('id');
-        if (id) {
-          navItems.forEach((link) => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === `#${id}`) {
-              link.classList.add('active');
-            }
-          });
+if (sections.length) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          const id = entry.target.getAttribute('id');
+          if (id) {
+            navItems.forEach((link) => {
+              link.classList.remove('active');
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('active');
+              }
+            });
+          }
         }
-      }
-    });
-  },
-  { threshold: 0.12 }
-);
+      });
+    },
+    { threshold: 0.12 }
+  );
 
-sections.forEach((section) => {
-  const reveals = section.querySelectorAll('.reveal');
-  reveals.forEach((el) => observer.observe(el));
-  observer.observe(section);
-});
-
-// Dark mode toggle
-const themeToggle = document.getElementById('theme-toggle');
-if (themeToggle) {
-  // Check local storage or system preference
-  const currentTheme = localStorage.getItem('theme') || 
-                       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  
-  if (currentTheme === 'dark') {
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }
-
-  themeToggle.addEventListener('click', () => {
-    let theme = document.documentElement.getAttribute('data-theme');
-    if (theme === 'dark') {
-      document.documentElement.removeAttribute('data-theme');
-      localStorage.setItem('theme', 'light');
-    } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
-      localStorage.setItem('theme', 'dark');
-    }
+  sections.forEach((section) => {
+    const reveals = section.querySelectorAll('.reveal');
+    reveals.forEach((el) => observer.observe(el));
+    observer.observe(section);
   });
 }
 
-// Contact form mailto handler for the static GitHub Pages site.
+// Dark mode toggle respecting system preference + live changes
+const themeToggle = document.getElementById('theme-toggle');
+const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  if (themeToggle) {
+    themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
+    themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+  }
+}
+
+const savedTheme = localStorage.getItem('theme');
+applyTheme(savedTheme || (darkMedia.matches ? 'dark' : 'light'));
+
+darkMedia.addEventListener('change', (e) => {
+  if (!localStorage.getItem('theme')) {
+    applyTheme(e.matches ? 'dark' : 'light');
+  }
+});
+
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  });
+}
+
+// Contact form mailto handler for the static GitHub Pages site
 const form = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+const INTENT_LABELS = {
+  cyber: 'Cybersecurity, Networking & ISC2 CC (45-Min Trial)',
+  chess: 'Chess, Board Games & Young Learners (1-to-1)',
+  upcoming: 'Upcoming 1-to-1 Courses Waitlist (SWE / Python / JS)',
+  software: 'Custom Software Development Project'
+};
+
 if (form) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const data = new FormData(form);
-    const name = data.get('name');
-    const email = data.get('email');
-    const intent = data.get('intent');
-    const message = data.get('message');
-    const subject = `Logicbase enquiry: ${intent === 'learning' ? 'Learning & Education' : intent === 'software' ? 'Software Development' : 'Learning and Software'}`;
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const intent = String(data.get('intent') || 'cyber');
+    const message = String(data.get('message') || '').trim();
+    const intentLabel = INTENT_LABELS[intent] || intent;
+
+    const subject = `Logicbase enquiry: ${intentLabel}`;
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
-      `Interest: ${intent}`,
+      `Interest: ${intentLabel}`,
       '',
       'Message:',
       message
     ].join('\n');
     const mailto = `mailto:admin@baselogic.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    // Simulate success to prevent navigating away and to improve UX.
     const btn = form.querySelector('button[type="submit"]');
     const originalText = btn.textContent;
     btn.textContent = 'Opening mail client...';
     btn.disabled = true;
-    
+    if (formStatus) {
+      formStatus.textContent = 'Preparing your email message for admin@baselogic.dev...';
+    }
+
     setTimeout(() => {
-        window.location.href = mailto;
+      window.location.href = mailto;
+      setTimeout(() => {
+        btn.textContent = 'Message Ready!';
+        if (formStatus) {
+          formStatus.textContent = 'Email draft opened! You can also message us anytime on WhatsApp.';
+        }
+        form.reset();
         setTimeout(() => {
-            btn.textContent = 'Message Ready!';
-            btn.classList.add('btn-primary');
-            form.reset();
-            setTimeout(() => {
-                btn.textContent = originalText;
-                btn.disabled = false;
-            }, 3000);
-        }, 1000);
-    }, 500);
+          btn.textContent = originalText;
+          btn.disabled = false;
+        }, 3000);
+      }, 900);
+    }, 350);
   });
 }

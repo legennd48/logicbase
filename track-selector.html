@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Career Track Matcher | Logicbase 1-to-1 Cybersecurity Coaching</title>
+  <link rel="icon" type="image/png" href="logicbase-logo.png" />
+  <meta name="description" content="Answer 12 plain-English scenario questions to discover which of Logicbase's 7 1-to-1 Cybersecurity Specialisation Tracks fits you best." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="nav-shell">
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html" aria-label="Logicbase Home">
+          <img src="logicbase-logo.png" alt="Logicbase Logo" class="brand-logo" />
+        </a>
+        <span class="sr-only">Logicbase Software &amp; 1-to-1 Education</span>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a href="index.html#hero">Home</a>
+        <a href="index.html#education">1-to-1 Courses</a>
+        <a href="track-selector.html" class="active">Track Matcher</a>
+        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Pricing PDF</a>
+        <a class="pill pill-primary" href="index.html#contact">Book 45-Min Trial</a>
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="section">
+      <div class="container selector-container">
+        <div class="section-header no-print">
+          <p class="eyebrow eyebrow-orange">Interactive 1-to-1 Track Diagnostic</p>
+          <h1>Find Your Ideal Cybersecurity Career Path</h1>
+          <p class="lede">Not sure whether <strong>DFIR</strong>, <strong>SOC</strong>, <strong>Network Security</strong>, <strong>Penetration Testing</strong>, <strong>AppSec</strong>, <strong>Cloud</strong>, or <strong>GRC</strong> fits you best? Answer these 12 plain-English scenario questions below—no technical knowledge needed.</p>
+        </div>
+
+        <div class="selector-progress no-print">
+          <div>
+            <strong>Progress:</strong> <span id="answeredLabel">0 / 12 Questions Answered</span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a class="btn btn-ghost" href="downloads/00_Roadmaps_Overview.pdf" target="_blank" rel="noopener">View 8-Track Overview PDF</a>
+            <button type="button" class="btn btn-ghost" onclick="resetTrackSelector()">Reset Answers</button>
+          </div>
+        </div>
+
+        <form id="track-selector-form" class="no-print" novalidate>
+          <div class="selector-q">
+            <div class="selector-profile-grid">
+              <div>
+                <label for="matcher-goal" style="display:block; font-weight:700; font-size:13.5px; margin-bottom:6px;">Your Current Starting Goal</label>
+                <select id="matcher-goal" name="goal" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font:inherit;">
+                  <option value="Complete Beginner / Career Switch">Complete Beginner / Career Switch</option>
+                  <option value="ISC2 CC Exam Prep + Career">ISC2 CC Exam Prep &amp; Career Path</option>
+                  <option value="University Student">University Student Building Career Direction</option>
+                </select>
+              </div>
+              <div>
+                <label for="matcher-pace" style="display:block; font-weight:700; font-size:13.5px; margin-bottom:6px;">Preferred Weekly Live Pace</label>
+                <select id="matcher-pace" name="pace" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg); color:var(--text); font:inherit;">
+                  <option value="2">2 &times; 90-min sessions/week (Recommended)</option>
+                  <option value="1">1 &times; 90-min session/week (Steady Budget Pace)</option>
+                  <option value="3">3 &times; 90-min sessions/week (Accelerated)</option>
+                </select>
+              </div>
+            </div>
+            <p class="small" style="color:var(--muted); margin:6px 0 0;">All 7 specialisations start from the exact same 59-session Core, so you never have to commit permanently before Session 59.</p>
+          </div>
+
+          <div id="questionsContainer"></div>
+
+          <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-top:20px;">
+            <button type="submit" class="btn btn-primary">Reveal My Compatible Track &rarr;</button>
+            <span id="selectorError" role="alert" style="color:#ef4444; font-weight:600; font-size:14px;"></span>
+          </div>
+        </form>
+
+        <div id="resultCard" class="selector-result" aria-live="polite">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+            <h2 style="margin:0;">Your Logicbase Track Compatibility Result</h2>
+            <span class="status-badge available" id="resultGoalBadge">1-to-1 Lab-First Roadmap</span>
+          </div>
+
+          <div class="match-banner" id="matchBanner">
+            <span class="match-pill" id="matchPill">TOP MATCH</span>
+            <h3 style="margin:0 0 6px; font-size:22px; color:#ffffff;" id="matchTitle">Recommended Track</h3>
+            <p style="margin:0; font-size:14.5px; color:rgba(255,255,255,0.95);" id="matchWhy"></p>
+          </div>
+
+          <div class="result-metrics">
+            <div class="metric-box"><strong>Total Sessions &amp; Live Hours</strong><span id="metricSessions">—</span></div>
+            <div class="metric-box"><strong>Estimated Timeline</strong><span id="metricDuration">—</span></div>
+            <div class="metric-box"><strong>Final Capstone Mission</strong><span id="metricCapstone">—</span></div>
+            <div class="metric-box"><strong>Starting Step</strong><span id="metricStart">45-Min Hands-On Trial Session</span></div>
+          </div>
+
+          <h3 style="margin:0 0 10px; font-size:16px;">Compatibility Across All 7 Specialisations</h3>
+          <div id="compatBars"></div>
+          <p class="small" id="runnerUpNote" style="color:var(--muted); margin-top:10px;"></p>
+
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;" class="no-print">
+            <a id="whatsappBookBtn" class="btn btn-accent" href="https://wa.me/+2347069032691" target="_blank" rel="noreferrer">Book 45-Min Trial for This Track &rarr;</a>
+            <a class="btn btn-primary" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">View Pricing &amp; Bundle PDF</a>
+            <button type="button" class="btn btn-ghost" onclick="copyTrackResult()">Copy Summary</button>
+            <button type="button" class="btn btn-ghost" onclick="window.print()">Print / Save PDF</button>
+          </div>
+          <p id="copyFeedback" class="small no-print" style="margin:10px 0 0; color:#059669; font-weight:600;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-name">Logicbase Software &amp; Educational Services</p>
+        <p class="small">Strictly 1-to-1, lab-first coaching across Cybersecurity, Networking, Linux &amp; Chess.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#education">1-to-1 Courses</a>
+        <a href="downloads/09_ISC2_CC_Exam_Prep_Path.pdf" target="_blank" rel="noopener">ISC2 CC PDF</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+    <p class="small copyright">&copy; 2026 Logicbase. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    const TRACK_DATA = {
+      DFIR: { code: "DFIR", title: "Digital Forensics & Incident Response Engineer", color: "#0f172a", sessions: 81, hours: 121.5, capstone: "Operation Midnight Ledger", why: "You naturally think like a digital detective—piecing disk, memory, packet captures, and logs cleanly into accurate attack timelines." },
+      SOC: { code: "SOC", title: "SOC Analyst & Threat Hunter", color: "#0284c7", sessions: 80, hours: 120.0, capstone: "Operation Silent Beacon", why: "You thrive in fast-paced defence—spotting subtle threat signals inside telemetry, tuning detections, and automating alert response." },
+      NET: { code: "NET", title: "Network Security Engineer", color: "#0369a1", sessions: 74, hours: 111.0, capstone: "Operation Fortress Zuma", why: "You enjoy clean infrastructure design—segmenting VLANs, hardening firewall policies, configuring VPNs, and controlling traffic flows." },
+      PEN: { code: "PEN", title: "Authorised Security Assessment & Penetration Tester", color: "#e84c22", sessions: 79, hours: 118.5, capstone: "Operation Red Shield", why: "You love ethical security puzzles—enumerating exposed services methodically and validating weaknesses safely under strict written permission." },
+      APPSEC: { code: "APPSEC", title: "Web & Application Security Engineer", color: "#6c5ce7", sessions: 75, hours: 112.5, capstone: "Operation Iron Vault", why: "You gravitate toward software architecture and source code—catching injection, broken access control, and API logic flaws early." },
+      CLD: { code: "CLD", title: "Cloud & DevSecOps Security Engineer", color: "#059669", sessions: 74, hours: 111.0, capstone: "Operation Nimbus Guard", why: "You prefer modern cloud guardrails—securing IAM identities, Docker containers, Kubernetes clusters, and Infrastructure-as-Code templates." },
+      GRC: { code: "GRC", title: "Governance, Risk, Compliance & Privacy Analyst", color: "#b45309", sessions: 72, hours: 108.0, capstone: "Operation Trust Anchor", why: "You connect security technology to business governance, measurable risk maths, privacy regulations, and audit evidence." }
+    };
+
+    const TRACK_QUESTIONS = [
+      { id: 1, prompt: "When a company laptop acts mysteriously slow after opening a strange email attachment, your first instinct is:", options: [
+        ["A","DFIR","Freeze the system, take a forensic snapshot, and trace every file and memory clue backward to find who broke in."],
+        ["B","SOC","Search live alerts across company laptops and write an automated detection rule so it never slips past again."],
+        ["C","NET","Check firewall and router rules to see what weird external server it contacted and block that traffic cleanly."],
+        ["D","PEN","Ask how the attacker crafted a realistic lure that slipped past defences in the first place."],
+        ["E","APPSEC","Inspect the application or script code that executed the attachment to patch the bug permanently."],
+        ["F","CLD","Check whether cloud IAM keys or container permissions let that process touch cloud storage buckets."],
+        ["G","GRC","Review security training, risk severity, and whether a 72-hour breach report is legally required."]
+      ]},
+      { id: 2, prompt: "Which daily work style gives you the biggest energy boost?", options: [
+        ["A","DFIR","Deep investigative detective work reconstructing exact timelines from digital clues."],
+        ["B","SOC","Fast-paced defending, threat hunting, and automating alert triage with scripts."],
+        ["C","NET","Designing tidy network blueprints, subnets, VLANs, switches, and VPN tunnels."],
+        ["D","PEN","Authorised ethical hacking puzzles—testing locks safely before bad actors find them."],
+        ["E","APPSEC","Reading and fixing software/API code logic alongside engineers."],
+        ["F","CLD","Automating modern cloud guardrails, containers, Kubernetes, and Terraform."],
+        ["G","GRC","Writing crisp policies, quantifying business risk, and auditing compliance evidence."]
+      ]},
+      { id: 3, prompt: "During a group project, friends usually count on you to:", options: [
+        ["A","DFIR","Notice the one subtle clue nobody else spotted until the end."],
+        ["B","SOC","Build a fast checklist or Python shortcut so repetitive work takes 2 minutes instead of 20."],
+        ["C","NET","Draw how every cable, room, and gate connects neatly without traffic jams."],
+        ["D","PEN","Stress-test the rules creatively to see what unintended shortcuts exist."],
+        ["E","APPSEC","Fix the underlying logic flaw cleanly."],
+        ["F","CLD","Configure repeatable cloud environments cleanly from templates."],
+        ["G","GRC","Organise clear expectations, deadlines, and team accountability."]
+      ]},
+      { id: 4, prompt: "Which capstone mission sounds like a project you'd genuinely love to run?", options: [
+        ["A","DFIR","Reconstruct a fintech laptop, packet capture, and memory breach down to Patient Zero."],
+        ["B","SOC","Hunt a stealthy 90-second malware beacon and automate instant alert response."],
+        ["C","NET","Segment a flat enterprise network into a hardened DMZ fortress."],
+        ["D","PEN","Execute a scoped authorised security test against exposed company services."],
+        ["E","APPSEC","Patch SQL injection, broken access control, and API token leaks inside app code."],
+        ["F","CLD","Lock down exposed cloud storage, IAM roles, Docker containers, and Terraform."],
+        ["G","GRC","Lead an ISO 27001, PCI DSS, privacy breach, and vendor contract governance audit."]
+      ]},
+      { id: 5, prompt: "How much do you enjoy working with code, scripts, or configuration?", options: [
+        ["A","APPSEC","Love reading application source code and hunting subtle logic flaws."],
+        ["B","SOC","Happy scripting Python automations and search queries for live log analysis."],
+        ["C","CLD","Prefer cloud YAML/Terraform configs, containers, and policy-as-code."],
+        ["D","PEN","Like writing short test scripts and probing web/network inputs."],
+        ["E","DFIR","Comfortable parsing forensic logs and binary artifacts when tracing evidence."],
+        ["F","NET","Prefer router/switch CLIs, Packet Tracer, and network traffic analysis."],
+        ["G","GRC","Prefer business risk, legal privacy frameworks, and audits over heavy coding."]
+      ]},
+      { id: 6, prompt: "When you read a major cyber breach news story, what makes you shake your head first?", options: [
+        ["A","DFIR","'Why did it take them months to identify Patient Zero and what data left the building?'"],
+        ["B","SOC","'Why didn't the monitoring team spot those weird script commands earlier?'"],
+        ["C","NET","'Why could an office printer reach the core payment database across a flat network?'"],
+        ["D","PEN","'Did nobody run an authorised pre-launch security assessment first?'"],
+        ["E","APPSEC","'Why were developers still letting raw user input hit SQL queries unsafely?'"],
+        ["F","CLD","'How did they leave a cloud bucket public with wildcard admin keys?'"],
+        ["G","GRC","'Why did management ignore missing MFA audits and breach notification deadlines?'"]
+      ]},
+      { id: 7, prompt: "Pick your favourite daily blend of work:", options: [
+        ["A","DFIR","Forensic evidence analysis + timeline reconstruction."],
+        ["B","SOC","Log hunting + detection rules + alert automation."],
+        ["C","NET","Virtual/physical networks, packets & firewalls."],
+        ["D","PEN","Live target enumeration + authorised validation testing."],
+        ["E","APPSEC","Software engineering + secure code fixes."],
+        ["F","CLD","Cloud IAM, Docker, Kubernetes & Infrastructure-as-Code."],
+        ["G","GRC","Risk frameworks, compliance standards, privacy & auditing."]
+      ]},
+      { id: 8, prompt: "Which everyday metaphor clicks most naturally with how your brain works?", options: [
+        ["A","DFIR","Crime-scene forensic detective dusting fingerprints."],
+        ["B","SOC","Air-traffic controller spotting rogue blips on radar."],
+        ["C","NET","City highway engineer designing toll gates & roundabouts."],
+        ["D","PEN","Vault locksmith testing bank doors with written permission."],
+        ["E","APPSEC","Structural engineer fixing cracks inside building blueprints."],
+        ["F","CLD","Modern skyscraper operations & smart badge architect."],
+        ["G","GRC","Independent safety inspector pricing risk & enforcing standards."]
+      ]},
+      { id: 9, prompt: "When a company launches a new payment app, which question hits your mind immediately?", options: [
+        ["A","DFIR","'Are diagnostic logs retained cleanly so we can reconstruct an incident if needed?'"],
+        ["B","SOC","'Will login anomalies and API spikes feed straight into live alerts?'"],
+        ["C","NET","'Is the app isolated inside a segmented network zone away from staff Wi-Fi?'"],
+        ["D","PEN","'Can an authorised tester abuse password resets or exposed ports before launch?'"],
+        ["E","APPSEC","'Did engineers validate inputs and check user ownership on every API endpoint?'"],
+        ["F","CLD","'Are cloud buckets blocked from public access and containers running least-privilege?'"],
+        ["G","GRC","'Was a privacy impact assessment completed with a clear breach response plan?'"]
+      ]},
+      { id: 10, prompt: "What kind of weekend hands-on project sounds MOST fun?", options: [
+        ["A","DFIR","Recovering deleted evidence from a suspect disk and memory capture."],
+        ["B","SOC","Hunting encoded commands across 25,000 log events and tuning Sigma rules."],
+        ["C","NET","Wiring multi-VLAN switches, VPN tunnels, and firewall rules in Packet Tracer."],
+        ["D","PEN","Enumerating services safely under a scoped brief and documenting findings."],
+        ["E","APPSEC","Catching hidden web/API flaws in code and writing clean automated tests."],
+        ["F","CLD","Hardening IAM policies, Dockerfiles, Kubernetes YAML, and Terraform configs."],
+        ["G","GRC","Auditing access exports, mapping ISO 27001 controls, and briefing executive risk."]
+      ]},
+      { id: 11, prompt: "Which workplace strength feels closest to how you handle pressure?", options: [
+        ["A","DFIR","Calmly piecing facts together step by step until the full story clicks."],
+        ["B","SOC","Rapidly filtering noise from real signal and automating repeatable checks."],
+        ["C","NET","Keeping critical routes and perimeter gates tidy and well-documented."],
+        ["D","PEN","Thinking laterally to question assumptions other people overlook."],
+        ["E","APPSEC","Debugging subtle root causes inside application logic."],
+        ["F","CLD","Enforcing clean template-driven guardrails across cloud systems."],
+        ["G","GRC","Keeping the big picture, deadlines, and compliance accountability clear."]
+      ]},
+      { id: 12, prompt: "Fast-forward a year into cybersecurity — which shout-out would make you proudest?", options: [
+        ["A","DFIR","'Your forensic timeline found Patient Zero before backups were touched!'"],
+        ["B","SOC","'Your detection rule and playbook cut alert triage time by 84%!'"],
+        ["C","NET","'Zero lateral spread across departments thanks to your VLAN & firewall redesign!'"],
+        ["D","PEN","'Your pre-launch test caught a critical flaw before attackers ever saw it!'"],
+        ["E","APPSEC","'Every release shipped cleanly with zero critical OWASP bugs!'"],
+        ["F","CLD","'Our Kubernetes and Terraform cloud rollout passed every IAM guardrail check!'"],
+        ["G","GRC","'We passed our ISO 27001 and privacy audits with zero major findings!'"]
+      ]}
+    ];
+
+    function computeTrackMatch(picks, pacePerWeek) {
+      const counts = { DFIR: 0, SOC: 0, NET: 0, PEN: 0, APPSEC: 0, CLD: 0, GRC: 0 };
+      (picks || []).forEach(c => { if (Object.prototype.hasOwnProperty.call(counts, c)) counts[c] += 1; });
+      const order = ["DFIR", "SOC", "NET", "PEN", "APPSEC", "CLD", "GRC"];
+      const sorted = order.map(code => ({
+        code,
+        score: counts[code],
+        pct: Math.round((counts[code] / 12) * 100)
+      })).sort((a, b) => b.score - a.score || order.indexOf(a.code) - order.indexOf(b.code));
+      const top = sorted[0];
+      const runnerUp = sorted[1];
+      const meta = TRACK_DATA[top.code];
+      const pace = Math.max(1, parseInt(pacePerWeek, 10) || 2);
+      const weeks = Math.ceil(meta.sessions / pace);
+      const months = Math.max(1, Math.round(weeks / 4.3));
+      const cluster = sorted.filter(x => (top.score - x.score) <= 1 && x.score >= 2).length;
+      return {
+        primary: top,
+        meta,
+        runnerUp,
+        runnerUpMeta: TRACK_DATA[runnerUp.code],
+        sorted,
+        multiTrackBalance: cluster >= 3 || top.score <= 3,
+        pace,
+        weeks,
+        months
+      };
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsContainer");
+      if (!container) return;
+      container.innerHTML = TRACK_QUESTIONS.map(q => `
+        <div class="selector-q" id="qcard-${q.id}">
+          <fieldset>
+            <legend>${q.id}. ${q.prompt}</legend>
+            <div class="selector-opts">
+              ${q.options.map(([letter, track, text]) => `
+                <label class="selector-opt" for="q${q.id}-${letter}">
+                  <input id="q${q.id}-${letter}" type="radio" name="sq${q.id}" value="${track}" />
+                  <span><strong>${letter})</strong> ${text}</span>
+                </label>
+              `).join("")}
+            </div>
+          </fieldset>
+        </div>
+      `).join("");
+    }
+
+    let latestSummaryText = "";
+
+    function updateAnsweredCount() {
+      let count = 0;
+      for (let i = 1; i <= 12; i++) {
+        if (document.querySelector('input[name="sq' + i + '"]:checked')) count += 1;
+      }
+      const el = document.getElementById("answeredLabel");
+      if (el) el.textContent = `${count} / 12 Questions Answered`;
+    }
+
+    function resetTrackSelector() {
+      document.querySelectorAll('#track-selector-form input[type="radio"]').forEach(el => { el.checked = false; });
+      document.querySelectorAll('.selector-q').forEach(el => el.classList.remove("missing"));
+      document.getElementById("selectorError").textContent = "";
+      document.getElementById("resultCard").classList.remove("show");
+      document.getElementById("copyFeedback").textContent = "";
+      updateAnsweredCount();
+    }
+
+    function copyTrackResult() {
+      if (!latestSummaryText) return;
+      const fb = document.getElementById("copyFeedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestSummaryText).then(() => { fb.textContent = "Copied match summary to clipboard!"; });
+      } else {
+        const ta = document.createElement("textarea"); ta.value = latestSummaryText; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        fb.textContent = "Copied match summary to clipboard!";
+      }
+    }
+
+    renderQuestions();
+    document.getElementById("questionsContainer").addEventListener("change", updateAnsweredCount);
+
+    document.getElementById("track-selector-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.querySelectorAll(".selector-q").forEach(el => el.classList.remove("missing"));
+      const err = document.getElementById("selectorError");
+      err.textContent = "";
+
+      const picks = [];
+      let firstMissing = null;
+      for (let i = 1; i <= 12; i++) {
+        const chosen = document.querySelector('input[name="sq' + i + '"]:checked');
+        if (!chosen) {
+          const card = document.getElementById("qcard-" + i);
+          card.classList.add("missing");
+          if (!firstMissing) firstMissing = card;
+        } else {
+          picks.push(chosen.value);
+        }
+      }
+      if (firstMissing) {
+        err.textContent = "Please answer every highlighted question so your track match is accurate.";
+        firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const goal = document.getElementById("matcher-goal").value;
+      const pace = document.getElementById("matcher-pace").value;
+      const res = computeTrackMatch(picks, pace);
+
+      document.getElementById("resultGoalBadge").textContent = goal;
+      const banner = document.getElementById("matchBanner");
+      banner.style.background = res.meta.color;
+      document.getElementById("matchPill").textContent =
+        `TOP MATCH: [${res.meta.code}] · ${res.primary.score}/12 (${res.primary.pct}%)` +
+        (res.multiTrackBalance ? " · Strong Multi-Track Fit" : "");
+      document.getElementById("matchTitle").textContent = `[${res.meta.code}] ${res.meta.title}`;
+      document.getElementById("matchWhy").textContent = res.meta.why;
+
+      document.getElementById("metricSessions").textContent = `${res.meta.sessions} × 90m (${res.meta.hours} live hrs)`;
+      document.getElementById("metricDuration").textContent = `~${res.weeks} wks (~${res.months} mos @ ${res.pace}/wk)`;
+      document.getElementById("metricCapstone").textContent = res.meta.capstone;
+      document.getElementById("metricStart").textContent =
+        goal === "ISC2 CC Exam Prep + Career" ? "Trial Session -> Dedicated 23-Session ISC2 CC + Track Credit" : "45-Min Hands-On Trial Session -> M00-S01";
+
+      document.getElementById("compatBars").innerHTML = res.sorted.map(item => `
+        <div class="compat-bar-row">
+          <strong>[${item.code}]</strong>
+          <div class="compat-track"><div class="compat-fill" style="width:${Math.max(4, item.pct)}%; background:${TRACK_DATA[item.code].color};"></div></div>
+          <span>${item.score}/12</span>
+        </div>
+      `).join("");
+
+      document.getElementById("runnerUpNote").innerHTML =
+        `<strong>Strong Runner-Up:</strong> [${res.runnerUpMeta.code}] ${res.runnerUpMeta.title} (${res.runnerUp.score}/12). Remember: every track shares the exact same 59-session Core first, so your final choice stays flexible until Session 59.`;
+
+      const waMsg = `Hi Adewale, I completed the Logicbase Track Matcher. My goal is "${goal}" and my top match is [${res.meta.code}] ${res.meta.title} (${res.primary.score}/12). I'd love to book a 45-minute hands-on Cybersecurity Trial Session!`;
+      document.getElementById("whatsappBookBtn").href = `https://wa.me/+2347069032691?text=${encodeURIComponent(waMsg)}`;
+
+      latestSummaryText = [
+        "Logicbase Cybersecurity Track Compatibility Result",
+        `Goal: ${goal} | Pace: ${res.pace} × 90-min/wk`,
+        `Top Match: [${res.meta.code}] ${res.meta.title} (${res.primary.score}/12, ${res.primary.pct}%)`,
+        `Runner-Up: [${res.runnerUpMeta.code}] ${res.runnerUpMeta.title} (${res.runnerUp.score}/12)`,
+        `Estimated Duration: ~${res.months} months (${res.meta.sessions} sessions total)`
+      ].join("\n");
+
+      const resultEl = document.getElementById("resultCard");
+      resultEl.classList.add("show");
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>
