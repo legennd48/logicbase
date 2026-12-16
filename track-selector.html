@@ -4,13 +4,51 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
-  <title>Career Track Matcher | Logicbase 1-to-1 Cybersecurity Coaching</title>
+  <meta name="robots" content="index, follow" />
+  <title>Cybersecurity Career Track Matcher | Logicbase</title>
+  <link rel="canonical" href="https://baselogic.dev/track-selector.html" />
   <link rel="icon" type="image/png" href="logicbase-logo.png" />
-  <meta name="description" content="Answer 12 plain-English scenario questions to discover which of Logicbase's 7 1-to-1 Cybersecurity Specialisation Tracks fits you best." />
+  <meta name="description" content="Answer 12 plain-English scenario questions to discover which of Logicbase's 7 1-to-1 Cybersecurity Specialisations fits you best." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Cybersecurity Career Track Matcher | Logicbase" />
+  <meta property="og:description" content="Answer 12 plain-English scenario questions to discover which of Logicbase's 7 1-to-1 Cybersecurity Specialisations fits you best." />
+  <meta property="og:url" content="https://baselogic.dev/track-selector.html" />
+  <meta property="og:image" content="https://baselogic.dev/logicbase-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Logicbase Cybersecurity Career Track Matcher",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any Browser",
+  "url": "https://baselogic.dev/track-selector.html"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baselogic.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Track Matcher",
+      "item": "https://baselogic.dev/track-selector.html"
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -19,41 +57,62 @@
     <div class="container nav">
       <div class="brand">
         <a href="index.html" aria-label="Logicbase Home">
-          <img src="logicbase-logo.png" alt="Logicbase Logo" class="brand-logo" />
+          <picture><source srcset="assets/logicbase-logo.webp" type="image/webp" /><img src="assets/logicbase-logo-sm.png" alt="Logicbase Software &amp; Education Logo" class="brand-logo" width="198" height="96" fetchpriority="high" /></picture>
         </a>
         <span class="sr-only">Logicbase Software &amp; 1-to-1 Education</span>
       </div>
 
-      <button type="button" class="nav-toggle" aria-label="Toggle menu">
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu">
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="index.html#hero">Home</a>
-        <a href="index.html#education">1-to-1 Courses</a>
-        <a href="track-selector.html" class="active">Track Matcher</a>
-        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Pricing PDF</a>
-        <a class="pill pill-primary" href="index.html#contact">Book 45-Min Trial</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="courses-dropdown">
+            1-to-1 Courses <span aria-hidden="true">&#9662;</span>
+          </button>
+          <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
+            <li><a href="courses.html">All 1-to-1 Courses</a></li>
+            <li><a href="cybersecurity.html">Cybersecurity &amp; Networking</a></li>
+            <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
+            <li><a href="chess-and-strategy.html">Chess, Board Games &amp; Kids</a></li>
+          </ul>
+        </div>
+
+        <a href="track-selector.html" aria-current="page">Track Matcher</a>
+        <a href="software.html">Software Studio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a class="pill pill-primary" href="contact.html?topic=cyber">Book 45-Min Trial</a>
         <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
       </nav>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container selector-container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="cybersecurity.html">Cybersecurity Academy</a> <span aria-hidden="true">/</span>
+          <span>Track Matcher</span>
+        </nav>
+        <span class="status-badge available">Interactive 2-Minute Diagnostic</span>
+        <h1>Find Your Ideal Cybersecurity Career Path</h1>
+        <p class="lede">Answer 12 plain-English scenario questions below—no technical experience required. See which of our 7 specialisations matches how you naturally think, then book a 45-minute live trial.</p>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container selector-container">
-        <div class="section-header no-print">
-          <p class="eyebrow eyebrow-orange">Interactive 1-to-1 Track Diagnostic</p>
-          <h1>Find Your Ideal Cybersecurity Career Path</h1>
-          <p class="lede">Not sure whether <strong>DFIR</strong>, <strong>SOC</strong>, <strong>Network Security</strong>, <strong>Penetration Testing</strong>, <strong>AppSec</strong>, <strong>Cloud</strong>, or <strong>GRC</strong> fits you best? Answer these 12 plain-English scenario questions below—no technical knowledge needed.</p>
-        </div>
-
         <div class="selector-progress no-print">
           <div>
             <strong>Progress:</strong> <span id="answeredLabel">0 / 12 Questions Answered</span>
           </div>
-          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a class="btn btn-ghost" href="downloads/00_Roadmaps_Overview.pdf" target="_blank" rel="noopener">View 8-Track Overview PDF</a>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn btn-ghost" href="downloads/00_Roadmaps_Overview.pdf" target="_blank" rel="noopener">All 8 Tracks PDF</a>
             <button type="button" class="btn btn-ghost" onclick="resetTrackSelector()">Reset Answers</button>
           </div>
         </div>
@@ -78,7 +137,7 @@
                 </select>
               </div>
             </div>
-            <p class="small" style="color:var(--muted); margin:6px 0 0;">All 7 specialisations start from the exact same 59-session Core, so you never have to commit permanently before Session 59.</p>
+            <p class="small" style="color:var(--muted); margin:6px 0 0;">All 7 specialisations share the exact same 59-session Core, so your path stays flexible until Session 59.</p>
           </div>
 
           <div id="questionsContainer"></div>
@@ -113,8 +172,9 @@
           <p class="small" id="runnerUpNote" style="color:var(--muted); margin-top:10px;"></p>
 
           <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;" class="no-print">
-            <a id="whatsappBookBtn" class="btn btn-accent" href="https://wa.me/+2347069032691" target="_blank" rel="noreferrer">Book 45-Min Trial for This Track &rarr;</a>
-            <a class="btn btn-primary" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">View Pricing &amp; Bundle PDF</a>
+            <a id="bookMatchBtn" class="btn btn-orange" href="contact.html?topic=cyber">Book 45-Min Trial for This Track &rarr;</a>
+            <a id="whatsappBookBtn" class="btn btn-accent" href="https://wa.me/+2347069032691" target="_blank" rel="noreferrer">WhatsApp Trial Inquiry</a>
+            <a class="btn btn-primary" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Programme &amp; Pricing PDF</a>
             <button type="button" class="btn btn-ghost" onclick="copyTrackResult()">Copy Summary</button>
             <button type="button" class="btn btn-ghost" onclick="window.print()">Print / Save PDF</button>
           </div>
@@ -128,16 +188,25 @@
     <div class="container footer-grid">
       <div>
         <p class="brand-name">Logicbase Software &amp; Educational Services</p>
-        <p class="small">Strictly 1-to-1, lab-first coaching across Cybersecurity, Networking, Linux &amp; Chess.</p>
+        <p class="small">Global 1-to-1 lab-first technical coaching &amp; dependable custom software engineering.</p>
       </div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="index.html#education">1-to-1 Courses</a>
-        <a href="downloads/09_ISC2_CC_Exam_Prep_Path.pdf" target="_blank" rel="noopener">ISC2 CC PDF</a>
-        <a href="index.html#contact">Contact</a>
+
+      <div class="footer-links" aria-label="Programs">
+        <a href="cybersecurity.html">Cybersecurity Academy</a>
+        <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
+        <a href="track-selector.html">Career Track Matcher</a>
+        <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
+      </div>
+
+      <div class="footer-links" aria-label="Studio &amp; Downloads">
+        <a href="courses.html">All 1-to-1 Courses</a>
+        <a href="software.html">Software Studio</a>
+        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Programme PDF</a>
+        <a href="contact.html">Book Trial / Contact</a>
       </div>
     </div>
-    <p class="small copyright">&copy; 2026 Logicbase. All rights reserved.</p>
+
+    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Delivery via Webcam</p>
   </footer>
 
   <script src="script.js"></script>
@@ -279,17 +348,7 @@
       const weeks = Math.ceil(meta.sessions / pace);
       const months = Math.max(1, Math.round(weeks / 4.3));
       const cluster = sorted.filter(x => (top.score - x.score) <= 1 && x.score >= 2).length;
-      return {
-        primary: top,
-        meta,
-        runnerUp,
-        runnerUpMeta: TRACK_DATA[runnerUp.code],
-        sorted,
-        multiTrackBalance: cluster >= 3 || top.score <= 3,
-        pace,
-        weeks,
-        months
-      };
+      return { primary: top, meta, runnerUp, runnerUpMeta: TRACK_DATA[runnerUp.code], sorted, multiTrackBalance: cluster >= 3 || top.score <= 3, pace, weeks, months };
     }
 
     function renderQuestions() {
@@ -401,6 +460,7 @@
       document.getElementById("runnerUpNote").innerHTML =
         `<strong>Strong Runner-Up:</strong> [${res.runnerUpMeta.code}] ${res.runnerUpMeta.title} (${res.runnerUp.score}/12). Remember: every track shares the exact same 59-session Core first, so your final choice stays flexible until Session 59.`;
 
+      document.getElementById("bookMatchBtn").href = `contact.html?topic=cyber&track=${encodeURIComponent(res.meta.code)}`;
       const waMsg = `Hi Adewale, I completed the Logicbase Track Matcher. My goal is "${goal}" and my top match is [${res.meta.code}] ${res.meta.title} (${res.primary.score}/12). I'd love to book a 45-minute hands-on Cybersecurity Trial Session!`;
       document.getElementById("whatsappBookBtn").href = `https://wa.me/+2347069032691?text=${encodeURIComponent(waMsg)}`;
 

@@ -1,6 +1,5 @@
-// Smooth scrolling for anchor links
-const navLinks = document.querySelectorAll('a[href^="#"]');
-navLinks.forEach((link) => {
+// Smooth scrolling for same-page anchor links
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (e) => {
     const href = link.getAttribute('href');
     if (!href || href === '#') return;
@@ -12,16 +11,15 @@ navLinks.forEach((link) => {
   });
 });
 
-// Mobile nav toggle
+// Mobile nav drawer + Courses dropdown menu (semantic button + hidden)
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-links');
 
 if (navToggle && navMenu) {
   navToggle.setAttribute('aria-expanded', 'false');
   navToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
-    const expanded = navMenu.classList.contains('open') ? 'true' : 'false';
-    navToggle.setAttribute('aria-expanded', expanded);
+    const open = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   navMenu.addEventListener('click', (event) => {
@@ -32,39 +30,62 @@ if (navToggle && navMenu) {
   });
 }
 
-// Intersection Observer for fade-in animations and active nav links
-const sections = document.querySelectorAll('section');
-const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
+document.querySelectorAll('.nav-dropdown').forEach((wrap) => {
+  const btn = wrap.querySelector('.nav-dropdown-trigger');
+  const menu = wrap.querySelector('.nav-dropdown-menu');
+  if (!btn || !menu) return;
 
-if (sections.length) {
+  const setOpen = (isOpen) => {
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    menu.hidden = !isOpen;
+  };
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+
+  wrap.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !wrap.contains(e.relatedTarget)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+});
+
+// Intersection Observer for subtle reveal animations
+const sections = document.querySelectorAll('section');
+if (sections.length && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
-          const id = entry.target.getAttribute('id');
-          if (id) {
-            navItems.forEach((link) => {
-              link.classList.remove('active');
-              if (link.getAttribute('href') === `#${id}`) {
-                link.classList.add('active');
-              }
-            });
-          }
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.08 }
   );
 
   sections.forEach((section) => {
-    const reveals = section.querySelectorAll('.reveal');
-    reveals.forEach((el) => observer.observe(el));
+    section.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     observer.observe(section);
   });
+} else {
+  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('active'));
 }
 
-// Dark mode toggle respecting system preference + live changes
+// Dark mode toggle respecting system preference + live OS changes
 const themeToggle = document.getElementById('theme-toggle');
 const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
@@ -94,22 +115,118 @@ if (themeToggle) {
   });
 }
 
-// Contact form mailto handler for the static GitHub Pages site
-const form = document.getElementById('contact-form');
+// Generic accessible tablist helper (used by Homepage Live Lab Peek & Cybersecurity Tier Explorer)
+function wireTabGroup(tabSelector) {
+  const tabs = Array.from(document.querySelectorAll(tabSelector));
+  if (!tabs.length) return;
+
+  function activateTab(selectedBtn) {
+    tabs.forEach((btn) => {
+      const isSelected = btn === selectedBtn;
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      const targetId = btn.getAttribute('aria-controls');
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (panel) panel.hidden = !isSelected;
+    });
+  }
+
+  tabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => activateTab(btn));
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = null;
+      if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      if (nextIdx !== null) {
+        e.preventDefault();
+        tabs[nextIdx].focus();
+        activateTab(tabs[nextIdx]);
+      }
+    });
+  });
+}
+
+wireTabGroup('.lab-tab-btn');
+wireTabGroup('.tier-tab-btn');
+
+// Accessible FAQ Accordion
+document.querySelectorAll('.faq-trigger').forEach((trigger) => {
+  trigger.addEventListener('click', () => {
+    const panelId = trigger.getAttribute('aria-controls');
+    const panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+    const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
+    trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    panel.hidden = !willOpen;
+    const icon = trigger.querySelector('.faq-icon');
+    if (icon) icon.textContent = willOpen ? '−' : '+';
+  });
+});
+
+// Course Catalogue Filtering (courses.html)
+const filterButtons = document.querySelectorAll('.filter-btn');
+const catalogCards = document.querySelectorAll('.catalog-card');
+const catalogCount = document.getElementById('catalog-count');
+
+if (filterButtons.length && catalogCards.length) {
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-filter') || 'all';
+      filterButtons.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      let shown = 0;
+      catalogCards.forEach((card) => {
+        const tags = (card.getAttribute('data-tags') || '').split(/\s+/);
+        const match = cat === 'all' || tags.includes(cat);
+        card.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (catalogCount) {
+        catalogCount.textContent = `Showing ${shown} of ${catalogCards.length} 1-to-1 offerings`;
+      }
+    });
+  });
+}
+
+// Contact page: URL prefill + global browser timezone hours + mailto handler
+const contactForm = document.getElementById('contact-form');
 const formStatus = document.getElementById('form-status');
 const INTENT_LABELS = {
-  cyber: 'Cybersecurity, Networking & ISC2 CC (45-Min Trial)',
+  cyber: 'Cybersecurity, Networking & Linux (45-Min Trial)',
+  isc2: 'ISC2 CC 23-Session Exam Prep (45-Min Trial)',
+  uni: 'University / Coursework Lab Support (1-to-1)',
   chess: 'Chess, Board Games & Young Learners (1-to-1)',
   upcoming: 'Upcoming 1-to-1 Courses Waitlist (SWE / Python / JS)',
-  software: 'Custom Software Development Project'
+  software: 'Custom Software Engineering Project'
 };
 
-if (form) {
-  form.addEventListener('submit', (e) => {
+if (contactForm) {
+  const params = new URLSearchParams(window.location.search);
+  const topic = params.get('topic');
+  const track = params.get('track');
+  if (topic && INTENT_LABELS[topic]) {
+    const radio = contactForm.querySelector(`input[name="intent"][value="${topic}"]`);
+    if (radio) radio.checked = true;
+  }
+  const msgEl = document.getElementById('contact-message');
+  if (msgEl && !msgEl.value && (topic || track)) {
+    if (track) {
+      msgEl.value = `Hi Adewale, I completed the Logicbase Track Matcher and matched with [${track}]. I would like to book a 45-minute hands-on trial session.`;
+    } else if (topic === 'isc2') {
+      msgEl.value = 'Hi Adewale, I would like to book a 45-minute trial session for the 23-session ISC2 CC Exam Prep Path.';
+    } else if (topic === 'chess') {
+      msgEl.value = 'Hi Adewale, I am interested in 1-to-1 Chess / Strategy Board Games coaching.';
+    } else if (topic === 'upcoming') {
+      msgEl.value = 'Hi Adewale, please add me to the early interest list for upcoming 1-to-1 Python / JavaScript / Software Engineering courses.';
+    } else if (topic === 'software') {
+      msgEl.value = 'Hi Adewale, I would like to discuss a custom software engineering or EdTech build.';
+    }
+  }
+
+  contactForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const data = new FormData(form);
+    const data = new FormData(contactForm);
     const name = String(data.get('name') || '').trim();
     const email = String(data.get('email') || '').trim();
+    const timezone = String(data.get('timezone') || '').trim();
     const intent = String(data.get('intent') || 'cyber');
     const message = String(data.get('message') || '').trim();
     const intentLabel = INTENT_LABELS[intent] || intent;
@@ -118,14 +235,15 @@ if (form) {
     const body = [
       `Name: ${name}`,
       `Email: ${email}`,
+      timezone ? `Timezone / Country: ${timezone}` : '',
       `Interest: ${intentLabel}`,
       '',
       'Message:',
       message
-    ].join('\n');
+    ].filter(Boolean).join('\n');
     const mailto = `mailto:admin@baselogic.dev?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-    const btn = form.querySelector('button[type="submit"]');
+    const btn = contactForm.querySelector('button[type="submit"]');
     const originalText = btn.textContent;
     btn.textContent = 'Opening mail client...';
     btn.disabled = true;
@@ -138,9 +256,9 @@ if (form) {
       setTimeout(() => {
         btn.textContent = 'Message Ready!';
         if (formStatus) {
-          formStatus.textContent = 'Email draft opened! You can also message us anytime on WhatsApp.';
+          formStatus.textContent = 'Email draft opened! Prefer WhatsApp? Use the WhatsApp button on this page.';
         }
-        form.reset();
+        contactForm.reset();
         setTimeout(() => {
           btn.textContent = originalText;
           btn.disabled = false;
@@ -148,4 +266,18 @@ if (form) {
       }, 900);
     }, 350);
   });
+}
+
+// Live Global Timezone Availability Display (contact.html)
+const tzDisplay = document.getElementById('local-timezone-hours');
+if (tzDisplay) {
+  try {
+    const userTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'your local timezone';
+    const startUtc = new Date('2026-12-16T08:00:00Z'); // 09:00 WAT (UTC+1)
+    const endUtc = new Date('2026-12-16T20:00:00Z');   // 21:00 WAT (UTC+1)
+    const fmt = new Intl.DateTimeFormat(undefined, { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+    tzDisplay.textContent = `Core live coaching hours (09:00–21:00 WAT) equal ${fmt.format(startUtc)} – ${fmt.format(endUtc)} in ${userTz}.`;
+  } catch (err) {
+    tzDisplay.textContent = 'Live 1-to-1 sessions run flexibly across UK, EU, US/Canada, and West African timezones (09:00–21:00 WAT / UTC+1).';
+  }
 }
