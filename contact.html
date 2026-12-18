@@ -42,10 +42,18 @@
     },
     {
       "@type": "Question",
+      "name": "What happens during the 45-minute Python & Data Analysis Trial Session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Zero software installs are required beforehand. Over live screen share, you investigate 12 realistic messy sales rows in an offline browser workbench, expose ₦84,500 in revenue leaks using live Python filters, complete our 8-question Track Selector, and leave with an exact learning plan."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Do you teach students outside Nigeria?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Live 1-to-1 webcam sessions are scheduled globally across UK, Europe, US/Canada, and West African timezones. International learners can request USD or GBP module/tier rates directly."
+        "text": "Yes. Live 1-to-1 webcam sessions are scheduled globally across UK, Europe, US/Canada, and West African timezones. International learners can request USD or GBP module/pack rates directly."
       }
     }
   ]
@@ -98,6 +106,7 @@
           <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
             <li><a href="courses.html">All 1-to-1 Courses</a></li>
             <li><a href="cybersecurity.html">Cybersecurity &amp; Networking</a></li>
+            <li><a href="python.html">Python, Data &amp; Backend (28+ Labs)</a></li>
             <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
             <li><a href="chess-and-strategy.html">Chess, Board Games &amp; Kids</a></li>
           </ul>
@@ -107,7 +116,7 @@
         <a href="software.html">Software Studio</a>
         <a href="about.html">About</a>
         <a href="contact.html" aria-current="page">Contact</a>
-        <a class="pill pill-primary" href="contact.html?topic=cyber">Book 45-Min Trial</a>
+        <a class="pill pill-primary" href="contact.html">Book 45-Min Trial</a>
         <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
       </nav>
     </div>
@@ -121,7 +130,7 @@
         </nav>
         <span class="status-badge available">Worldwide 1-to-1 Scheduling &middot; Email &amp; WhatsApp</span>
         <h1>Book Your 45-Minute Hands-On Trial or Project Call</h1>
-        <p class="lede">Whether you are starting cybersecurity from zero, preparing for ISC2 CC, booking university coursework help, starting 1-to-1 chess, or planning a software build—reach out directly below.</p>
+        <p class="lede">Whether you are starting Python &amp; Data Analysis, learning Backend APIs, starting cybersecurity from zero, preparing for ISC2 CC, booking chess, or planning a software build—reach out directly below.</p>
       </div>
     </section>
 
@@ -130,7 +139,7 @@
         <div class="reveal">
           <p class="eyebrow">Direct Channels</p>
           <h2>Let's connect across timezones.</h2>
-          <p><strong>What happens on a 45-min Cybersecurity Trial:</strong> Zero software downloads beforehand. You share screen, solve a real 3-clue beginner investigation yourself, test how normal sessions feel, and get an honest starting plan.</p>
+          <p><strong>What happens on a 45-min Trial:</strong> Zero software downloads beforehand. You share screen, solve either a 3-clue cyber mini-breach or our <em>Operation Revenue Leak</em> Python dataset yourself, test how normal sessions feel, and leave with an honest starting plan.</p>
 
           <div class="contact-meta" style="margin: 18px 0;">
             <p>Email: <a href="mailto:admin@baselogic.dev">admin@baselogic.dev</a></p>
@@ -144,7 +153,7 @@
 
           <div class="pillar" style="margin-top:16px;">
             <h3>Local (NGN) &amp; Global (USD / GBP) Rates</h3>
-            <p class="small" style="margin:0;">Download our <a class="link" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">NGN Programme &amp; Pricing PDF</a>, or mention your country/timezone in the form for tailored international USD/GBP 1-to-1 rates.</p>
+            <p class="small" style="margin:0;">Download our <a class="link" href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Programme &amp; Tuition PDF</a> or <a class="link" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity Pricing PDF</a>, or mention your country/timezone for tailored international USD/GBP 1-to-1 rates.</p>
           </div>
         </div>
 
@@ -164,6 +173,14 @@
           <fieldset class="intent-fieldset">
             <legend>I'm interested in:</legend>
             <div class="intent-options">
+              <label class="intent-label" for="intent-python">
+                <input id="intent-python" type="radio" name="intent" value="python" required />
+                <span>Python for Data Analysis &amp; Automation (Free 45-Min Trial)</span>
+              </label>
+              <label class="intent-label" for="intent-backend">
+                <input id="intent-backend" type="radio" name="intent" value="backend" required />
+                <span>1-to-1 Backend Engineering &amp; APIs — Python/Node.js &amp; SQL/NoSQL (Free 45-Min Trial)</span>
+              </label>
               <label class="intent-label" for="intent-cyber">
                 <input id="intent-cyber" type="radio" name="intent" value="cyber" required />
                 <span>Cybersecurity, Networking &amp; Linux (45-Min Live Trial)</span>
@@ -182,7 +199,7 @@
               </label>
               <label class="intent-label" for="intent-upcoming">
                 <input id="intent-upcoming" type="radio" name="intent" value="upcoming" required />
-                <span>Upcoming 1-to-1 Courses Waitlist (SWE / Python / JS)</span>
+                <span>Upcoming 1-to-1 Courses Waitlist (JavaScript &amp; Phase 2 Structured Backend)</span>
               </label>
               <label class="intent-label" for="intent-software">
                 <input id="intent-software" type="radio" name="intent" value="software" required />
@@ -210,6 +227,7 @@
 
       <div class="footer-links" aria-label="Programs">
         <a href="cybersecurity.html">Cybersecurity Academy</a>
+        <a href="python.html">Python, Data &amp; Backend</a>
         <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
         <a href="track-selector.html">Career Track Matcher</a>
         <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
@@ -218,7 +236,8 @@
       <div class="footer-links" aria-label="Studio &amp; Downloads">
         <a href="courses.html">All 1-to-1 Courses</a>
         <a href="software.html">Software Studio</a>
-        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Programme PDF</a>
+        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity PDF</a>
+        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Programme PDF</a>
         <a href="contact.html">Book Trial / Contact</a>
       </div>
     </div>

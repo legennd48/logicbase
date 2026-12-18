@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light dark" />
   <meta name="robots" content="index, follow" />
-  <title>1-to-1 Courses Catalogue | Cybersecurity, Chess & Coding | Logicbase</title>
+  <title>1-to-1 Courses Catalogue | Cybersecurity, Python, Backend & Chess | Logicbase</title>
   <link rel="canonical" href="https://baselogic.dev/courses.html" />
   <link rel="icon" type="image/png" href="logicbase-logo.png" />
-  <meta name="description" content="Browse all active and upcoming strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, ISC2 CC, Chess & Strategy, Python, JavaScript & SWE." />
+  <meta name="description" content="Browse all active and upcoming strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, Python Data Analysis, Backend APIs, ISC2 CC, Chess & JavaScript." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="1-to-1 Courses Catalogue | Cybersecurity, Chess & Coding | Logicbase" />
-  <meta property="og:description" content="Browse all active and upcoming strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, ISC2 CC, Chess & Strategy, Python, JavaScript & SWE." />
+  <meta property="og:title" content="1-to-1 Courses Catalogue | Cybersecurity, Python, Backend & Chess | Logicbase" />
+  <meta property="og:description" content="Browse all active and upcoming strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, Python Data Analysis, Backend APIs, ISC2 CC, Chess & JavaScript." />
   <meta property="og:url" content="https://baselogic.dev/courses.html" />
   <meta property="og:image" content="https://baselogic.dev/logicbase-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -34,19 +34,31 @@
     {
       "@type": "ListItem",
       "position": 2,
+      "name": "Python for Data Analysis & Automation (28 Labs)",
+      "url": "https://baselogic.dev/python.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "1-to-1 Backend Engineering & APIs Coaching",
+      "url": "https://baselogic.dev/python.html#backend"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
       "name": "ISC2 CC Exam Prep Path (23 Sessions)",
       "url": "https://baselogic.dev/isc2-cc.html"
     },
     {
       "@type": "ListItem",
-      "position": 3,
+      "position": 5,
       "name": "Chess, Board Games & Strategic Coaching",
       "url": "https://baselogic.dev/chess-and-strategy.html"
     },
     {
       "@type": "ListItem",
-      "position": 4,
-      "name": "Software Engineering, Python & JavaScript (Coming Soon)",
+      "position": 6,
+      "name": "JavaScript & Phase 2 Structured Backend SWE (Coming Soon)",
       "url": "https://baselogic.dev/contact.html?topic=upcoming"
     }
   ]
@@ -99,6 +111,7 @@
           <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
             <li><a href="courses.html" aria-current="page">All 1-to-1 Courses</a></li>
             <li><a href="cybersecurity.html">Cybersecurity &amp; Networking</a></li>
+            <li><a href="python.html">Python, Data &amp; Backend (28+ Labs)</a></li>
             <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
             <li><a href="chess-and-strategy.html">Chess, Board Games &amp; Kids</a></li>
           </ul>
@@ -108,7 +121,7 @@
         <a href="software.html">Software Studio</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="pill pill-primary" href="contact.html?topic=cyber">Book 45-Min Trial</a>
+        <a class="pill pill-primary" href="contact.html">Book 45-Min Trial</a>
         <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
       </nav>
     </div>
@@ -129,13 +142,14 @@
     <section class="section">
       <div class="container">
         <div class="filter-pills" id="catalogue-filters" role="group" aria-label="Filter courses by category">
-          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Offerings (7)</button>
-          <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">Available Now (4)</button>
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Offerings (8)</button>
+          <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">Available Now (6)</button>
           <button type="button" class="filter-btn" data-filter="cyber" aria-pressed="false">Cybersecurity (2)</button>
+          <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python &amp; Backend (2)</button>
           <button type="button" class="filter-btn" data-filter="strategy" aria-pressed="false">Chess &amp; Strategy (2)</button>
-          <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Coming Soon (3)</button>
+          <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Coming Soon (2)</button>
         </div>
-        <p id="catalog-count" class="small" aria-live="polite" style="margin-bottom:20px; font-weight:600;">Showing 7 of 7 1-to-1 offerings</p>
+        <p id="catalog-count" class="small" aria-live="polite" style="margin-bottom:20px; font-weight:600;">Showing 8 of 8 1-to-1 offerings</p>
 
         <div class="track-grid">
           <article class="track-card catalog-card" data-tags="available cyber">
@@ -147,6 +161,28 @@
               <li>Ends with live Capstone + CV/Interview sprint</li>
             </ul>
             <p style="margin-top:16px;"><a class="link" href="cybersecurity.html">Explore full 114-session curriculum &rarr;</a></p>
+          </article>
+
+          <article class="track-card catalog-card" data-tags="available python">
+            <span class="status-badge available">Available Now &middot; 28 Labs</span>
+            <h3>Python for Data Analysis &amp; Automation</h3>
+            <p>28 structured 1-to-1 live-coding labs covering Python 3.12+, Pandas, NumPy, SQLite SQL, visualisations, Excel/API automation &amp; portfolio Capstone.</p>
+            <ul class="feature-benefits">
+              <li>Day-1 GitHub repo, PEP 257 docstrings &amp; offline checkers</li>
+              <li>16-session Fast-Track available for coders</li>
+            </ul>
+            <p style="margin-top:16px;"><a class="link" href="python.html">Explore 28-session Python track &rarr;</a></p>
+          </article>
+
+          <article class="track-card catalog-card" data-tags="available python">
+            <span class="status-badge available">Available Now &middot; 1-to-1</span>
+            <h3>Backend Engineering &amp; APIs Coaching</h3>
+            <p>Project-driven 1-to-1 coaching on REST APIs (Django, FastAPI, Node.js/NestJS), SQL &amp; NoSQL databases (PostgreSQL, MySQL, SQLite, MongoDB), and Auth.</p>
+            <ul class="feature-benefits">
+              <li>Live screen-shared builds &amp; GitHub PR reviews</li>
+              <li>Stage A Python Core ready immediately for beginners</li>
+            </ul>
+            <p style="margin-top:16px;"><a class="link" href="python.html#backend">Explore 1-to-1 backend coaching &rarr;</a></p>
           </article>
 
           <article class="track-card catalog-card" data-tags="available cyber">
@@ -183,25 +219,14 @@
           </article>
 
           <article class="track-card catalog-card upcoming-card" data-tags="upcoming">
-            <span class="status-badge coming-soon">Coming Soon &middot; 1-to-1</span>
-            <h3>Software Engineering &amp; Backend Architecture</h3>
-            <p>Structured 1-to-1 mastery of REST/API engineering, PostgreSQL data modelling, Git workflows, testing, and cloud deployment habits.</p>
+            <span class="status-badge coming-soon">Phase 2 Track &middot; 20 Sessions</span>
+            <h3>Secure Backend SWE Structured Track (M09–M13)</h3>
+            <p>Formal 20-session sequel to our Stage A Core: OOP, <code>pytest</code>, SQLAlchemy, FastAPI, Argon2/JWT/OWASP API security, Docker &amp; KudaPay Ledger Capstone.</p>
             <ul class="feature-benefits">
-              <li>Same lab-first &amp; offline workbook model</li>
-              <li>Targeted 1-to-1 help available now on request</li>
+              <li>Start Stage A Core (12 sessions) or live Backend coaching now</li>
+              <li>Offline self-checking test suites included</li>
             </ul>
-            <p style="margin-top:16px;"><a class="link" href="contact.html?topic=upcoming">Join early interest list &rarr;</a></p>
-          </article>
-
-          <article class="track-card catalog-card upcoming-card" data-tags="upcoming">
-            <span class="status-badge coming-soon">Coming Soon &middot; 1-to-1</span>
-            <h3>Python Programming — Practical Mastery</h3>
-            <p>From zero coding background to clean automation scripts, file/API pipelines, data structures, and maintainable problem solving.</p>
-            <ul class="feature-benefits">
-              <li>Live pair-programming on screen share</li>
-              <li>Hands-on scripts you keep and run locally</li>
-            </ul>
-            <p style="margin-top:16px;"><a class="link" href="contact.html?topic=upcoming">Join early interest list &rarr;</a></p>
+            <p style="margin-top:16px;"><a class="link" href="python.html#backend">Preview M09–M13 or start Stage A &rarr;</a></p>
           </article>
 
           <article class="track-card catalog-card upcoming-card" data-tags="upcoming">
@@ -228,6 +253,7 @@
 
       <div class="footer-links" aria-label="Programs">
         <a href="cybersecurity.html">Cybersecurity Academy</a>
+        <a href="python.html">Python, Data &amp; Backend</a>
         <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
         <a href="track-selector.html">Career Track Matcher</a>
         <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
@@ -236,7 +262,8 @@
       <div class="footer-links" aria-label="Studio &amp; Downloads">
         <a href="courses.html">All 1-to-1 Courses</a>
         <a href="software.html">Software Studio</a>
-        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Programme PDF</a>
+        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity PDF</a>
+        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Programme PDF</a>
         <a href="contact.html">Book Trial / Contact</a>
       </div>
     </div>

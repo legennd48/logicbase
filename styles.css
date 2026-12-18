@@ -1668,11 +1668,12 @@ p {
 }
 
 .lab-tab-btn {
+  position: relative;
   background: rgba(255, 255, 255, 0.08);
   color: #e2e8f0;
   border: 1px solid transparent;
   border-radius: 8px;
-  padding: 6px 10px;
+  padding: 6px 10px 8px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -1683,6 +1684,13 @@ p {
   background: #0284c7;
   color: #ffffff;
   border-color: #38bdf8;
+}
+
+.lab-tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  border-block-end: 3px solid #ffd166;
 }
 
 .lab-peek-panel pre {
@@ -1709,7 +1717,17 @@ p {
 }
 
 /* Tier Explorer Tabs & Module Grid */
-.tier-tabs,
+.tier-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+  gap: 10px;
+  margin-bottom: 22px;
+  padding-bottom: 6px;
+}
+
 .filter-pills {
   display: flex;
   flex-wrap: wrap;
@@ -1717,7 +1735,22 @@ p {
   margin-bottom: 22px;
 }
 
-.tier-tab-btn,
+.tier-tab-btn {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 9px 16px 11px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
 .filter-btn {
   background: var(--surface);
   color: var(--text);
@@ -1742,6 +1775,13 @@ p {
   background: var(--primary);
   color: #ffffff;
   border-color: var(--primary);
+}
+
+.tier-tab-btn[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 16px 2px;
+  border-block-end: 3px solid #ffd166;
 }
 
 .tier-panel[hidden] {
@@ -1848,18 +1888,26 @@ p {
   border-radius: 999px;
 }
 
-/* Semantic Table */
+/* Semantic Responsive Table */
 .table-wrap {
   overflow-x: auto;
+  max-inline-size: 100%;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
   box-shadow: var(--shadow);
+  container-type: inline-size;
+}
+
+.table-wrap:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .data-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 14px;
 }
 
@@ -1871,17 +1919,29 @@ p {
   vertical-align: top;
 }
 
-.data-table th {
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   background: #0f172a;
   color: #f8fafc;
   font-weight: 700;
 }
 
-.data-table tr:last-child td {
+.data-table tbody th {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.data-table tbody tr:last-child th,
+.data-table tbody tr:last-child td {
   border-bottom: none;
 }
 
-/* Accessible FAQ Accordion (semantic buttons, never <details>) */
+/* Accessible FAQ Accordion (button disclosures + native searchable <details>) */
 .faq-list {
   display: grid;
   gap: 12px;
@@ -1912,6 +1972,22 @@ p {
   gap: 12px;
 }
 
+details.faq-item > summary.faq-trigger {
+  list-style: none;
+}
+
+details.faq-item > summary.faq-trigger::-webkit-details-marker {
+  display: none;
+}
+
+details.faq-item > summary .faq-icon::after {
+  content: "+";
+}
+
+details.faq-item[open] > summary .faq-icon::after {
+  content: "−";
+}
+
 .faq-trigger:hover {
   background: rgba(46, 91, 255, 0.04);
 }
@@ -1922,7 +1998,8 @@ p {
   flex: 0 0 auto;
 }
 
-.faq-panel {
+.faq-panel,
+.faq-details-body {
   padding: 0 20px 18px;
   color: var(--muted);
   font-size: 14.5px;
