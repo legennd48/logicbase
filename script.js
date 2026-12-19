@@ -1,6 +1,11 @@
-// Smooth scrolling for same-page anchor links
+// Smooth scrolling for same-page anchor links + optional tab activation
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener('click', (e) => {
+    const activateTabId = link.getAttribute('data-activate-tab');
+    if (activateTabId) {
+      const targetTab = document.getElementById(activateTabId);
+      if (targetTab) targetTab.click();
+    }
     const href = link.getAttribute('href');
     if (!href || href === '#') return;
     const target = document.querySelector(href);
@@ -11,7 +16,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   });
 });
 
-// Mobile nav drawer + Courses dropdown menu (semantic button + hidden)
+// Mobile nav drawer + Learn dropdown menu (semantic button + hidden)
 const navToggle = document.querySelector('.nav-toggle');
 const navMenu = document.querySelector('.nav-links');
 
@@ -63,37 +68,35 @@ document.querySelectorAll('.nav-dropdown').forEach((wrap) => {
   });
 });
 
-// Intersection Observer for subtle reveal animations
-const sections = document.querySelectorAll('section');
-if (sections.length && 'IntersectionObserver' in window) {
+// Subtle scroll-reveal animations
+const revealTargets = document.querySelectorAll('.reveal');
+if (revealTargets.length && 'IntersectionObserver' in window) {
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('active');
+          observer.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.08 }
   );
-
-  sections.forEach((section) => {
-    section.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    observer.observe(section);
-  });
+  revealTargets.forEach((el) => observer.observe(el));
 } else {
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('active'));
+  revealTargets.forEach((el) => el.classList.add('active'));
 }
 
-// Dark mode toggle respecting system preference + live OS changes
+// Dark mode toggle (icons swap cleanly via CSS [data-theme="dark"])
 const themeToggle = document.getElementById('theme-toggle');
 const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
 function applyTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   if (themeToggle) {
-    themeToggle.textContent = theme === 'dark' ? '☀️' : '🌙';
-    themeToggle.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    const isDark = theme === 'dark';
+    themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
   }
 }
 
@@ -115,12 +118,12 @@ if (themeToggle) {
   });
 }
 
-// Generic accessible tablist helper (used by Homepage Live Lab Peek & Cybersecurity Tier Explorer)
+// Generic accessible tablist helper (Proof Console, Stage/Tier Explorers & Audience Switcher)
 function wireTabGroup(tabSelector) {
   const tabs = Array.from(document.querySelectorAll(tabSelector));
-  if (!tabs.length) return;
+  if (!tabs.length) return null;
 
-  function activateTab(selectedBtn) {
+  function activateTab(selectedBtn, scrollIntoView = true) {
     tabs.forEach((btn) => {
       const isSelected = btn === selectedBtn;
       btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
@@ -128,7 +131,7 @@ function wireTabGroup(tabSelector) {
       const panel = targetId ? document.getElementById(targetId) : null;
       if (panel) panel.hidden = !isSelected;
     });
-    if (selectedBtn && typeof selectedBtn.scrollIntoView === 'function') {
+    if (scrollIntoView && selectedBtn && typeof selectedBtn.scrollIntoView === 'function') {
       selectedBtn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     }
   }
@@ -146,24 +149,29 @@ function wireTabGroup(tabSelector) {
       }
     });
   });
+
+  return activateTab;
 }
 
 wireTabGroup('.lab-tab-btn');
 wireTabGroup('.tier-tab-btn');
+const activateAudienceTab = wireTabGroup('.audience-tab');
 
-// Accessible FAQ Accordion
-document.querySelectorAll('.faq-trigger').forEach((trigger) => {
-  trigger.addEventListener('click', () => {
-    const panelId = trigger.getAttribute('aria-controls');
-    const panel = panelId ? document.getElementById(panelId) : null;
-    if (!panel) return;
-    const willOpen = trigger.getAttribute('aria-expanded') !== 'true';
-    trigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-    panel.hidden = !willOpen;
-    const icon = trigger.querySelector('.faq-icon');
-    if (icon) icon.textContent = willOpen ? '−' : '+';
-  });
-});
+// Deep-link support for homepage #learn / #hire switcher
+if (activateAudienceTab) {
+  const syncHash = () => {
+    const hash = window.location.hash;
+    if (hash === '#hire') {
+      const btn = document.getElementById('aud-tab-hire');
+      if (btn) activateAudienceTab(btn, false);
+    } else if (hash === '#learn') {
+      const btn = document.getElementById('aud-tab-learn');
+      if (btn) activateAudienceTab(btn, false);
+    }
+  };
+  syncHash();
+  window.addEventListener('hashchange', syncHash);
+}
 
 // Course Catalogue Filtering (courses.html)
 const filterButtons = document.querySelectorAll('.filter-btn');
@@ -265,7 +273,7 @@ if (contactForm) {
       setTimeout(() => {
         btn.textContent = 'Message Ready!';
         if (formStatus) {
-          formStatus.textContent = 'Email draft opened! Prefer WhatsApp? Use the WhatsApp button on this page.';
+          formStatus.textContent = 'Email draft opened! Prefer WhatsApp? Use the WhatsApp link on this page.';
         }
         contactForm.reset();
         setTimeout(() => {

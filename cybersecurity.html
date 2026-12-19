@@ -75,8 +75,8 @@
         <a href="index.html">Home</a>
 
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="courses-dropdown">
-            1-to-1 Courses <span aria-hidden="true">&#9662;</span>
+          <button type="button" class="nav-dropdown-trigger is-current" aria-expanded="false" aria-controls="courses-dropdown">
+            Learn <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
             <li><a href="courses.html">All 1-to-1 Courses</a></li>
@@ -84,15 +84,20 @@
             <li><a href="python.html">Python, Data &amp; Backend (28+ Labs)</a></li>
             <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
             <li><a href="chess-and-strategy.html">Chess, Board Games &amp; Kids</a></li>
+            <li><a href="track-selector.html">Cyber Track Matcher</a></li>
           </ul>
         </div>
 
-        <a href="track-selector.html">Track Matcher</a>
         <a href="software.html">Software Studio</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="pill pill-primary" href="contact.html">Book 45-Min Trial</a>
-        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="contact.html">Book a Call</a>
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -109,8 +114,8 @@
         <h1>Cybersecurity, Networking &amp; Linux — Built Around Real Labs</h1>
         <p class="lede">Start from absolute zero (or skip proven fundamentals) and progress through a structured, offline-first curriculum of 114 labs—culminating in 1 of 7 job-aligned specialisations and an end-to-end capstone portfolio.</p>
         <div class="cta">
-          <a class="btn btn-orange" href="contact.html?topic=cyber">Book 45-Min Hands-On Trial</a>
-          <a class="btn btn-primary" href="track-selector.html">Take 2-Min Track Matcher</a>
+          <a class="btn btn-primary" href="contact.html?topic=cyber">Book 45-Min Hands-On Trial</a>
+          <a class="btn btn-secondary" href="track-selector.html">Take 2-Min Track Matcher</a>
           <a class="btn btn-ghost" href="downloads/00_Roadmaps_Overview.pdf" target="_blank" rel="noopener">Download Roadmap PDF</a>
         </div>
       </div>
@@ -208,8 +213,8 @@
           <p>Download the complete PDF roadmaps below, or ask for a tailored local (NGN) or international (USD / GBP) schedule during your 45-minute trial call.</p>
           <div class="cta" style="justify-content:center;">
             <a class="btn btn-primary" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Programme &amp; Pricing PDF</a>
-            <a class="btn btn-ghost" href="downloads/00_Roadmaps_Overview.pdf" target="_blank" rel="noopener">8-Track Branching PDF</a>
-            <a class="btn btn-orange" href="track-selector.html">Find Your Track Online &rarr;</a>
+            <a class="btn btn-secondary" href="downloads/00_Roadmaps_Overview.pdf" target="_blank" rel="noopener">8-Track Branching PDF</a>
+            <a class="btn btn-ghost" href="track-selector.html">Find Your Track Online &rarr;</a>
           </div>
         </div>
       </div>
@@ -218,50 +223,50 @@
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow eyebrow-orange">Frequently Asked Questions</p>
+          <p class="eyebrow eyebrow-warm">Frequently Asked Questions</p>
           <h2>Everything prospective learners &amp; parents ask</h2>
         </div>
 
         <div class="faq-list reveal">
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a1">
+          <details class="faq-item">
+            <summary class="faq-trigger">
               <span>Do I need prior coding or IT experience before starting?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-a1" hidden>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
               No. Module M00 starts from hardware, binary/hex, file headers, and setting up your workstation together live on screen share. If you already hold IT or networking fundamentals, we verify what you know during your trial and let you skip redundant foundation modules.
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a2">
+          <details class="faq-item">
+            <summary class="faq-trigger">
               <span>Do I have to pay extra monthly fees for TryHackMe, Hack The Box, or cloud sandboxes?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-a2" hidden>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
               Never. Every lab runs 100% locally and for free on your laptop using Kali Linux (WSL2/VM), Wireshark, Cisco Packet Tracer, OpenSSL, Python, and Logicbase's custom offline packet captures, logs, SQLite databases, and Mini-SIEM.
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a3">
+          <details class="faq-item">
+            <summary class="faq-trigger">
               <span>What laptop specifications are recommended?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-a3" hidden>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
               Any 64-bit Windows 10/11, macOS, or Linux laptop with Core i5 / Ryzen 5 (or Apple Silicon), <strong>8 GB+ RAM</strong> (16 GB comfortable), and ~80 GB free SSD space. For the 45-minute trial lesson, zero downloads or installs are needed—it runs straight in your browser.
             </div>
-          </div>
+          </details>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-a4">
+          <details class="faq-item">
+            <summary class="faq-trigger">
               <span>Do you offer group classes, or is everything strictly 1-to-1?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel" id="faq-a4" hidden>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
               Everything is strictly 1-to-1 over live webcam and two-way screen share. That lets us slow down on tricky lab steps, debug your actual setup live, and tailor pacing around work, school, or exam deadlines.
             </div>
-          </div>
+          </details>
         </div>
       </div>
     </section>
@@ -274,24 +279,25 @@
         <p class="small">Global 1-to-1 lab-first technical coaching &amp; dependable custom software engineering.</p>
       </div>
 
-      <div class="footer-links" aria-label="Programs">
+      <div class="footer-links" aria-label="Learn With Me">
+        <a href="courses.html">All 1-to-1 Courses</a>
         <a href="cybersecurity.html">Cybersecurity Academy</a>
         <a href="python.html">Python, Data &amp; Backend</a>
         <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
-        <a href="track-selector.html">Career Track Matcher</a>
         <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
+        <a href="track-selector.html">Cyber Track Matcher</a>
       </div>
 
-      <div class="footer-links" aria-label="Studio &amp; Downloads">
-        <a href="courses.html">All 1-to-1 Courses</a>
-        <a href="software.html">Software Studio</a>
+      <div class="footer-links" aria-label="Hire &amp; Resources">
+        <a href="software.html">Software Studio (Hire Me)</a>
+        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Tuition PDF</a>
         <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity PDF</a>
-        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Programme PDF</a>
-        <a href="contact.html">Book Trial / Contact</a>
+        <a href="about.html">About Adewale</a>
+        <a href="contact.html">Book a Call / Contact</a>
       </div>
     </div>
 
-    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Delivery via Webcam</p>
+    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Coaching &amp; Remote Engineering</p>
   </footer>
 
   <script src="script.js"></script>

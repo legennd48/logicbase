@@ -73,8 +73,8 @@
         <a href="index.html">Home</a>
 
         <div class="nav-dropdown">
-          <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="courses-dropdown">
-            1-to-1 Courses <span aria-hidden="true">&#9662;</span>
+          <button type="button" class="nav-dropdown-trigger is-current" aria-expanded="false" aria-controls="courses-dropdown">
+            Learn <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
             <li><a href="courses.html">All 1-to-1 Courses</a></li>
@@ -82,15 +82,20 @@
             <li><a href="python.html">Python, Data &amp; Backend (28+ Labs)</a></li>
             <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
             <li><a href="chess-and-strategy.html" aria-current="page">Chess, Board Games &amp; Kids</a></li>
+            <li><a href="track-selector.html">Cyber Track Matcher</a></li>
           </ul>
         </div>
 
-        <a href="track-selector.html">Track Matcher</a>
         <a href="software.html">Software Studio</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="pill pill-primary" href="contact.html">Book 45-Min Trial</a>
-        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="contact.html">Book a Call</a>
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -107,21 +112,21 @@
         <h1>Chess, Board Games &amp; Strategic Thinking</h1>
         <p class="lede">Before building software or defending networks, clear multi-step calculation starts with how you think. One-on-one coaching in Chess, Scrabble, Logic Puzzles, and Young Learner Digital Foundations.</p>
         <div class="cta">
-          <a class="btn btn-orange" href="contact.html?topic=chess">Book a 1-to-1 Chess or Strategy Call</a>
+          <a class="btn btn-primary" href="contact.html?topic=chess">Book a 1-to-1 Chess or Strategy Call</a>
         </div>
       </div>
     </section>
 
-    <section class="section boardgames-section">
+    <section class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow eyebrow-orange">Strategic Board Games</p>
+          <p class="eyebrow eyebrow-warm">Strategic Board Games</p>
           <h2>Pattern Recognition, Calculation &amp; Calm Under Pressure</h2>
         </div>
 
-        <div class="track-grid reveal">
+        <div class="grid-2 reveal">
           <div class="boardgame-card">
-            <div class="game-icon">♟️</div>
+            <span class="icon-badge warm"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17l3-10 5 5 2-7 2 7 5-5 3 10H2z"/><path d="M4 21h16"/></svg></span>
             <h3>Chess Mastery (1-to-1)</h3>
             <p>Build sound opening principles, tactical vision, strategic middlegame plans, and confident endgame technique at your own rating level.</p>
             <ul class="game-benefits">
@@ -133,7 +138,7 @@
           </div>
 
           <div class="boardgame-card">
-            <div class="game-icon">🎴</div>
+            <span class="icon-badge warm"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
             <h3>Scrabble &amp; Strategy Games</h3>
             <p>Sharpen vocabulary, rack management, board geometry, risk-reward evaluation, and quick mental calculation through Scrabble and classic strategy games.</p>
             <ul class="game-benefits">
@@ -155,9 +160,9 @@
           <p class="lede">Gentle 1-to-1 guidance with visible parent feedback so progress stays clear, pressure-free, and encouraging.</p>
         </div>
 
-        <div class="track-grid reveal">
+        <div class="grid-2 reveal">
           <div class="track-card">
-            <div class="game-icon">💻</div>
+            <span class="icon-badge"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
             <h3>Computer Skills &amp; Digital Safety</h3>
             <p>Build fluent everyday computer confidence—files, folders, touch typing, safe web research, and responsible digital habits.</p>
             <ul class="feature-benefits">
@@ -168,7 +173,7 @@
           </div>
 
           <div class="track-card">
-            <div class="game-icon">🐍</div>
+            <span class="icon-badge"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span>
             <h3>Visual Logic to Python Fundamentals</h3>
             <p>Turn screen time into creation time—start with visual block logic and graduate smoothly to writing real Python mini-projects together.</p>
             <ul class="feature-benefits">
@@ -179,10 +184,12 @@
           </div>
         </div>
 
-        <div class="education-cta reveal">
-          <h4>Interested in 1-to-1 Chess or Young Learner Lessons?</h4>
-          <p>Sessions run online globally over webcam (or locally by arrangement) with flexible weekly scheduling.</p>
-          <a class="btn btn-accent" href="contact.html?topic=chess">Schedule an Intro Lesson &rarr;</a>
+        <div class="callout-bar reveal">
+          <div>
+            <h4>Interested in 1-to-1 Chess or Young Learner Lessons?</h4>
+            <p>Sessions run online globally over webcam (or locally by arrangement) with flexible weekly scheduling.</p>
+          </div>
+          <a class="btn btn-primary" href="contact.html?topic=chess">Schedule an Intro Lesson &rarr;</a>
         </div>
       </div>
     </section>
@@ -195,24 +202,25 @@
         <p class="small">Global 1-to-1 lab-first technical coaching &amp; dependable custom software engineering.</p>
       </div>
 
-      <div class="footer-links" aria-label="Programs">
+      <div class="footer-links" aria-label="Learn With Me">
+        <a href="courses.html">All 1-to-1 Courses</a>
         <a href="cybersecurity.html">Cybersecurity Academy</a>
         <a href="python.html">Python, Data &amp; Backend</a>
         <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
-        <a href="track-selector.html">Career Track Matcher</a>
         <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
+        <a href="track-selector.html">Cyber Track Matcher</a>
       </div>
 
-      <div class="footer-links" aria-label="Studio &amp; Downloads">
-        <a href="courses.html">All 1-to-1 Courses</a>
-        <a href="software.html">Software Studio</a>
+      <div class="footer-links" aria-label="Hire &amp; Resources">
+        <a href="software.html">Software Studio (Hire Me)</a>
+        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Tuition PDF</a>
         <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity PDF</a>
-        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Programme PDF</a>
-        <a href="contact.html">Book Trial / Contact</a>
+        <a href="about.html">About Adewale</a>
+        <a href="contact.html">Book a Call / Contact</a>
       </div>
     </div>
 
-    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Delivery via Webcam</p>
+    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Coaching &amp; Remote Engineering</p>
   </footer>
 
   <script src="script.js"></script>

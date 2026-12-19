@@ -74,7 +74,7 @@
 
         <div class="nav-dropdown">
           <button type="button" class="nav-dropdown-trigger" aria-expanded="false" aria-controls="courses-dropdown">
-            1-to-1 Courses <span aria-hidden="true">&#9662;</span>
+            Learn <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
             <li><a href="courses.html">All 1-to-1 Courses</a></li>
@@ -82,15 +82,20 @@
             <li><a href="python.html">Python, Data &amp; Backend (28+ Labs)</a></li>
             <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
             <li><a href="chess-and-strategy.html">Chess, Board Games &amp; Kids</a></li>
+            <li><a href="track-selector.html">Cyber Track Matcher</a></li>
           </ul>
         </div>
 
-        <a href="track-selector.html">Track Matcher</a>
         <a href="software.html" aria-current="page">Software Studio</a>
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a class="pill pill-primary" href="contact.html">Book 45-Min Trial</a>
-        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-label="Toggle Dark Mode">🌙</button>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="contact.html">Book a Call</a>
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -106,15 +111,22 @@
         <p class="lede">The same engineering rigour behind Logicbase's technical labs goes into every client build: clean architecture, security-first defaults, automated testing, and reliable cloud delivery.</p>
         <div class="cta">
           <a class="btn btn-primary" href="contact.html?topic=software">Discuss Your Project</a>
+          <a class="btn btn-secondary" href="index.html#hire">View Overview</a>
         </div>
       </div>
     </section>
 
-    <section class="section software-section">
+    <section class="section">
       <div class="container">
-        <div class="track-grid reveal">
+        <div class="section-header reveal">
+          <p class="eyebrow">Core Engineering Capabilities</p>
+          <h2>From data layers to hardened production APIs</h2>
+          <p class="lede">Built pragmatically around the tools that best fit your product, budget, and team.</p>
+        </div>
+
+        <div class="grid-2 reveal">
           <div class="track-card">
-            <div class="game-icon">🧱</div>
+            <span class="icon-badge"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
             <h3>Web &amp; Backend Engineering</h3>
             <p>Maintainable backend services and responsive web applications engineered for clarity and uptime.</p>
             <ul class="feature-benefits">
@@ -125,7 +137,7 @@
           </div>
 
           <div class="track-card">
-            <div class="game-icon">🔗</div>
+            <span class="icon-badge"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h6v9"/></svg></span>
             <h3>APIs, Automation &amp; Integrations</h3>
             <p>Connect your existing business systems cleanly with automated workflows, webhooks, and custom internal tooling.</p>
             <ul class="feature-benefits">
@@ -136,7 +148,7 @@
           </div>
 
           <div class="track-card">
-            <div class="game-icon">☁️</div>
+            <span class="icon-badge"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>
             <h3>Secure Cloud &amp; DevOps</h3>
             <p>Harden infrastructure, CI/CD pipelines, and access controls so deployments stay repeatable and secure.</p>
             <ul class="feature-benefits">
@@ -147,7 +159,7 @@
           </div>
 
           <div class="track-card">
-            <div class="game-icon">📚</div>
+            <span class="icon-badge warm"><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
             <h3>Custom EdTech &amp; Lab Workbenches</h3>
             <p>Purpose-built learning platforms, offline-capable HTML assessment engines, and automated curriculum tooling.</p>
             <ul class="feature-benefits">
@@ -157,10 +169,72 @@
             </ul>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="track-cta reveal" style="text-align:center; padding:36px; border-radius:16px; border:2px solid var(--primary);">
-          <h3>Need an engineer who builds with security in mind?</h3>
-          <p class="lede">Share your scope, timeline, or technical bottleneck—I work directly with founders and teams across timezones.</p>
+    <section class="section alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">How We Deliver</p>
+          <h2>Predictable, security-first execution</h2>
+        </div>
+
+        <div class="rhythm-strip reveal">
+          <div class="rhythm-step">
+            <strong>1. Scope &amp; Risks</strong>
+            <span>Align on outcomes, constraints, edge cases, and threat surfaces before writing production code.</span>
+          </div>
+          <div class="rhythm-step">
+            <strong>2. Architecture &amp; Data Design</strong>
+            <span>Select the right SQL or NoSQL model, API contracts, and clean folder boundaries.</span>
+          </div>
+          <div class="rhythm-step">
+            <strong>3. Iterative Build &amp; Testing</strong>
+            <span>Ship working vertical slices with validation guards, auth checks, and automated tests.</span>
+          </div>
+          <div class="rhythm-step">
+            <strong>4. Hardened Deploy &amp; Handover</strong>
+            <span>Clean container setup, environment hygiene, runbooks, and smooth knowledge transfer.</span>
+          </div>
+        </div>
+
+        <div class="subblock reveal">
+          <h3 class="subblock-title">Engagement models</h3>
+          <div class="pillars" style="margin-top:var(--space-5);">
+            <div class="pillar">
+              <h3>Backend &amp; API Engineering</h3>
+              <p>Design and build standalone REST APIs, database migrations, authentication flows, or legacy system refactors.</p>
+            </div>
+            <div class="pillar">
+              <h3>Full-Stack MVP &amp; Internal Tools</h3>
+              <p>Rapid, maintainable web apps, admin panels, and automated Python/Node.js reporting pipelines for founders and teams.</p>
+            </div>
+            <div class="pillar">
+              <h3>Custom EdTech &amp; Assessments</h3>
+              <p>Interactive browser labs, offline-first course bundles, tamper-evident quizzes, and automated verification checkers.</p>
+            </div>
+          </div>
+
+          <div class="stack-strip" aria-label="Core studio stack">
+            <span class="stack-pill">Python</span>
+            <span class="stack-pill">FastAPI</span>
+            <span class="stack-pill">Django</span>
+            <span class="stack-pill">Node.js / NestJS</span>
+            <span class="stack-pill">PostgreSQL</span>
+            <span class="stack-pill">MySQL</span>
+            <span class="stack-pill">SQLite</span>
+            <span class="stack-pill">MongoDB</span>
+            <span class="stack-pill">Docker</span>
+            <span class="stack-pill">Linux</span>
+            <span class="stack-pill">HTML / CSS / JS</span>
+          </div>
+        </div>
+
+        <div class="callout-bar reveal">
+          <div>
+            <h3>Need an engineer who builds with security in mind?</h3>
+            <p>Share your scope, timeline, or technical bottleneck—I work directly with founders and teams across timezones.</p>
+          </div>
           <a class="btn btn-primary" href="contact.html?topic=software">Request a Project Discovery Call</a>
         </div>
       </div>
@@ -174,24 +248,25 @@
         <p class="small">Global 1-to-1 lab-first technical coaching &amp; dependable custom software engineering.</p>
       </div>
 
-      <div class="footer-links" aria-label="Programs">
+      <div class="footer-links" aria-label="Learn With Me">
+        <a href="courses.html">All 1-to-1 Courses</a>
         <a href="cybersecurity.html">Cybersecurity Academy</a>
         <a href="python.html">Python, Data &amp; Backend</a>
         <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
-        <a href="track-selector.html">Career Track Matcher</a>
         <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
+        <a href="track-selector.html">Cyber Track Matcher</a>
       </div>
 
-      <div class="footer-links" aria-label="Studio &amp; Downloads">
-        <a href="courses.html">All 1-to-1 Courses</a>
-        <a href="software.html">Software Studio</a>
+      <div class="footer-links" aria-label="Hire &amp; Resources">
+        <a href="software.html">Software Studio (Hire Me)</a>
+        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Tuition PDF</a>
         <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity PDF</a>
-        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Programme PDF</a>
-        <a href="contact.html">Book Trial / Contact</a>
+        <a href="about.html">About Adewale</a>
+        <a href="contact.html">Book a Call / Contact</a>
       </div>
     </div>
 
-    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Delivery via Webcam</p>
+    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Coaching &amp; Remote Engineering</p>
   </footer>
 
   <script src="script.js"></script>
