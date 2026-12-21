@@ -92,7 +92,7 @@ def _render_header(slug: str) -> str:
           <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
             <li><a href="courses.html"{_nav_current(slug, "courses.html")}>All 1-to-1 Courses</a></li>
             <li><a href="cybersecurity.html"{_nav_current(slug, "cybersecurity.html")}>Cybersecurity &amp; Networking</a></li>
-            <li><a href="python.html"{_nav_current(slug, "python.html")}>Python, Data &amp; Backend (28+ Labs)</a></li>
+            <li><a href="python.html"{_nav_current(slug, "python.html")}>Python, Data &amp; Backend (60 Labs)</a></li>
             <li><a href="isc2-cc.html"{_nav_current(slug, "isc2-cc.html")}>ISC2 CC Exam Prep (23 Labs)</a></li>
             <li><a href="chess-and-strategy.html"{_nav_current(slug, "chess-and-strategy.html")}>Chess, Board Games &amp; Kids</a></li>
             <li><a href="track-selector.html"{_nav_current(slug, "track-selector.html")}>Cyber Track Matcher</a></li>
@@ -288,8 +288,8 @@ Ship:   Docker Compose + CI tests + documented handover</pre>
 
     <section class="metrics-bar" aria-label="Logicbase highlights">
       <div class="container metrics-grid">
-        <div class="metric-item"><strong>142+</strong><span>Custom Lab Sessions</span></div>
-        <div class="metric-item"><strong>28 Labs</strong><span>Python &amp; Data Flagship</span></div>
+        <div class="metric-item"><strong>174+</strong><span>Custom Lab Sessions</span></div>
+        <div class="metric-item"><strong>60 Labs</strong><span>Python, Data &amp; Backend</span></div>
         <div class="metric-item"><strong>7 Tracks</strong><span>Cyber Specialisations</span></div>
         <div class="metric-item"><strong>1-to-1</strong><span>Zero Group Cohorts</span></div>
         <div class="metric-item"><strong>Since 2015</strong><span>Private Mentorship</span></div>
@@ -327,26 +327,26 @@ Ship:   Docker Compose + CI tests + documented handover</pre>
 
             <article class="track-card">
               <span class="icon-badge">{_icon("terminal")}</span>
-              <span class="status-badge available">Flagship &middot; 28 Labs</span>
-              <h3>Python for Data Analysis &amp; Automation</h3>
-              <p>Code-first 1-to-1 training from scratch to cleaning messy datasets, querying SQL databases, charts, and automated Excel/API pipelines.</p>
+              <span class="status-badge available">Flagship &middot; 40 Labs</span>
+              <h3>Python for Data Analysis, Statistics &amp; ML</h3>
+              <p>Code-first 1-to-1 coaching from scratch to cleaning messy datasets, SQLite SQL, A/B hypothesis testing, intro ML, charts &amp; automation.</p>
               <ul class="feature-benefits">
-                <li>Pandas, NumPy, SQLite SQL, Matplotlib &amp; Seaborn</li>
-                <li>GitHub commits &amp; PEP 257 docstrings from Session 1</li>
+                <li>Pandas, SQLite SQL, <code>scipy</code> A/B tests &amp; <code>scikit-learn</code> ML</li>
+                <li>GitHub commits, AI/docs review &amp; PEP 257 docstrings</li>
               </ul>
-              <div class="card-foot"><a class="link" href="python.html">Explore 28-session track &rarr;</a></div>
+              <div class="card-foot"><a class="link" href="python.html">Explore 40-session track &rarr;</a></div>
             </article>
 
             <article class="track-card">
               <span class="icon-badge">{_icon("server")}</span>
-              <span class="status-badge available">Active &middot; Live Coding</span>
-              <h3>1-to-1 Backend Engineering &amp; APIs</h3>
-              <p>Build real REST APIs, database schemas, authentication, and frontend integrations live on screen share—no tutorial loops.</p>
+              <span class="status-badge available">Flagship &middot; 38 Labs</span>
+              <h3>Secure Backend Engineering &amp; APIs</h3>
+              <p>Complete 38-session Python Backend track (or 20-session fast-track) plus bespoke Django/Node.js &amp; SQL/NoSQL API coaching.</p>
               <ul class="feature-benefits">
-                <li>Django, FastAPI, or Node.js (NestJS) backends</li>
+                <li><code>pytest</code>, SQLAlchemy 2.0, FastAPI, JWT/OWASP &amp; Docker</li>
                 <li>SQL &amp; NoSQL: PostgreSQL, SQLite, MySQL, MongoDB</li>
               </ul>
-              <div class="card-foot"><a class="link" href="python.html#backend">Explore backend coaching &rarr;</a></div>
+              <div class="card-foot"><a class="link" href="python.html#backend">Explore 38-session track &rarr;</a></div>
             </article>
 
             <article class="track-card">
@@ -419,7 +419,7 @@ Ship:   Docker Compose + CI tests + documented handover</pre>
               <a class="download-card" href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">
                 <span class="dl-tag">Free PDF &middot; ₦12k/hr</span>
                 <strong>Python Programme &amp; Tuition Guide</strong>
-                <span class="small">Core, Data Analysis &amp; Backend roadmaps with exact per-track totals and pack savings.</span>
+                <span class="small">60-session v2.0 guide: Core, Data/Stats/ML &amp; Secure Backend SWE with exact pack totals.</span>
                 <span class="link">Open PDF &rarr;</span>
               </a>
               <a class="download-card" href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">
@@ -876,7 +876,7 @@ def page_python() -> str:
             "@context": "https://schema.org",
             "@type": "Course",
             "name": "Logicbase 1-to-1 Python, Data Analysis & Backend Coaching",
-            "description": "Code-first, strictly 1-to-1 Python programming, Pandas data analysis, SQLite SQL, workflow automation, and practical Backend API engineering with live screen-sharing.",
+            "description": "Code-first, strictly 1-to-1 60-session Python academy covering Core OOP, Pandas data analysis, SQLite SQL, scipy inferential statistics, scikit-learn intro ML, automation, and OWASP-hardened FastAPI/SQLAlchemy/Docker Backend Engineering.",
             "provider": {"@type": "Organization", "name": "Logicbase Software & Educational Services", "url": f"{BASE_URL}/"},
             "courseMode": "online",
             "educationalLevel": "Beginner to Practitioner",
@@ -904,44 +904,46 @@ def page_python() -> str:
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Full Curriculum Transparency</p>
-          <h2>28 Built Labs + Trial Workbench — Inspect Every Stage</h2>
-          <p class="lede">Start from absolute zero in Stage A Core (12 sessions), fast-track straight into Stage B Data Analysis &amp; Automation (16 sessions), or preview Phase 2 Backend SWE.</p>
+          <p class="eyebrow">Full Curriculum Transparency &middot; v2.0 Complete</p>
+          <h2>60 Built Labs + Trial Workbench — Inspect Every Stage</h2>
+          <p class="lede">Every single session across Stage A Core (18), Stage B Data, Stats &amp; ML (22), and Stage C Secure Backend SWE (20) is <strong>100% built and ready now</strong>—with adaptive Core Floor, Target &amp; Stretch labs.</p>
         </div>
 
         <div class="tier-tabs" id="py-tier-tabs" role="tablist" aria-label="Python Curriculum Stages">
-          <button type="button" class="tier-tab-btn" role="tab" id="py-t1" aria-selected="true" aria-controls="py-p1">Stage A: Shared Python Core (M00–M03 · 12)</button>
-          <button type="button" class="tier-tab-btn" role="tab" id="py-t2" aria-selected="false" aria-controls="py-p2">Stage B (Flagship): Data &amp; Automation (M04–M08 · 16)</button>
-          <button type="button" class="tier-tab-btn" role="tab" id="py-t3" aria-selected="false" aria-controls="py-p3">Stage C (Phase 2): Secure Backend SWE (M09–M13 · 20)</button>
+          <button type="button" class="tier-tab-btn" role="tab" id="py-t1" aria-selected="true" aria-controls="py-p1">Stage A: Shared Python Core (M00–M04 · 18)</button>
+          <button type="button" class="tier-tab-btn" role="tab" id="py-t2" aria-selected="false" aria-controls="py-p2">Stage B (Flagship): Data, Stats &amp; ML (M05–M10 · 22)</button>
+          <button type="button" class="tier-tab-btn" role="tab" id="py-t3" aria-selected="false" aria-controls="py-p3">Stage C (Ready Now): Secure Backend SWE (M11–M15 · 20)</button>
           <button type="button" class="tier-tab-btn" role="tab" id="py-t4" aria-selected="false" aria-controls="py-p4">Free 45-Min Trial: Operation Revenue Leak</button>
         </div>
 
         <div class="tier-panel" role="tabpanel" id="py-p1" aria-labelledby="py-t1">
           <div class="module-grid">
             <div class="module-card"><span class="module-code">M00 &middot; 3 Sessions</span><h4>Workstation, GitHub Day-1 &amp; Strings</h4><p>Install Python 3.12+ &amp; VS Code, launch your <code>my-python-journey</code> repo (<code>S01</code>), build a <em>SwiftHaul</em> VAT calculator (<code>S02</code>), and clean 15 garbled <em>ZumaMart</em> strings (<code>S03</code>).</p></div>
-            <div class="module-card"><span class="module-code">M01 &middot; 3 Sessions</span><h4>Logic, Loops &amp; Debugging Mindset</h4><p>Booleans &amp; <em>MetroMed</em> patient triage rules (<code>S01</code>), <em>KudaPay</em> batch fraud accumulator loops (<code>S02</code>), VS Code breakpoints &amp; defensive <code>try/except</code> fuel rescue (<code>S03</code>).</p></div>
-            <div class="module-card"><span class="module-code">M02 &middot; 3 Sessions</span><h4>Data Structures, Functions &amp; Docstrings</h4><p>Lists/tuples &amp; <em>SwiftHaul</em> SLA metrics (<code>S01</code>), nested dicts/sets clinic lookup (<code>S02</code>), modular typed functions with <strong>PEP 257 docstrings</strong> enforced offline (<code>S03</code>).</p></div>
-            <div class="module-card"><span class="module-code">M03 &middot; 3 Sessions</span><h4>Files, <code>venv</code>, PRs &amp; Core CLI Milestone</h4><p><code>pathlib</code> JSON-to-CSV deduplicator (<code>S01</code>), virtual environments &amp; Git feature branches/PRs (<code>S02</code>), and the <strong>150-Row <em>SwiftHaul</em> Expense Cleaner CLI</strong> milestone (<code>S03</code>).</p></div>
+            <div class="module-card"><span class="module-code">M01 &middot; 4 Sessions</span><h4>Logic, Loops &amp; Debugging Mindset</h4><p>Booleans &amp; triage rules (<code>S01</code>), pure <code>for</code> accumulators (<code>S02</code>), dedicated <code>while</code>/<code>break</code>/<code>continue</code> &amp; nested loops (<code>S03</code>), and VS Code breakpoints + <code>try/except</code> fuel rescue (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M02 &middot; 4 Sessions</span><h4>Structures, Functions, Docs &amp; AI Review</h4><p>Lists/tuples &amp; comprehensions (<code>S01</code>), dicts/sets clinic lookup (<code>S02</code>), typed functions with <strong>PEP 257 docstrings</strong> (<code>S03</code>), and <strong>Official Docs &amp; Verify-First AI Assistants</strong> (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M03 &middot; 3 Sessions</span><h4>Files, Regex, <code>venv</code>, PRs &amp; CLI Milestone</h4><p><code>pathlib</code>, CSV/JSON &amp; practical <code>re</code> regex (<code>S01</code>), virtual environments &amp; Git branches/PRs (<code>S02</code>), and the <strong>150-Row <em>SwiftHaul</em> Expense Cleaner CLI</strong> milestone (<code>S03</code>).</p></div>
+            <div class="module-card"><span class="module-code">M04 &middot; 4 Sessions</span><h4>OOP, Generators, Decorators &amp; Clinic</h4><p>Classes &amp; <em>Wallet</em>/<em>Shipment</em> modelling (<code>S01</code>), <code>@dataclass</code>, <code>@property</code> &amp; composition (<code>S02</code>), lazy <code>yield</code> generators &amp; <code>@wraps</code> decorators (<code>S03</code>), recursion &amp; <strong>Core Consolidation Clinic</strong> (<code>S04</code>).</p></div>
           </div>
         </div>
 
         <div class="tier-panel" role="tabpanel" id="py-p2" aria-labelledby="py-t2" hidden>
           <div class="module-grid">
-            <div class="module-card"><span class="module-code">M04 &middot; 3 Sessions</span><h4>JupyterLab, NumPy &amp; Pandas Foundations</h4><p>Vectorised 500-trip <em>SwiftHaul</em> SLA notebook (<code>S01</code>), <em>MetroMed</em> 1,200-row CSV ingestion audit (<code>S02</code>), and 6 <em>KudaPay</em> <code>.loc</code>/<code>np.where</code> risk filters (<code>S03</code>).</p></div>
-            <div class="module-card"><span class="module-code">M05 &middot; 3 Sessions</span><h4>Real-World Data Cleaning &amp; Merges</h4><p>Fix broken <code>₦</code>/<code>TBD</code> amounts &amp; deduplicate timestamps (<code>1,600 &rarr; 1,446</code>, <code>S01</code>), mixed date parsing (<code>S02</code>), and prevent <code>groupby</code>/<code>merge</code> row explosions (<code>S03</code>).</p></div>
-            <div class="module-card"><span class="module-code">M06 &middot; 3 Sessions</span><h4>Analytical SQL with SQLite &amp; Python</h4><p>Query 5-table <code>kudapay_operations.db</code> (<code>S01</code>), catch 6 zero-settled merchants via <code>LEFT JOIN</code> (<code>S02</code>), and run CTEs, <code>DENSE_RANK()</code> &amp; <code>pd.read_sql_query</code> (<code>S03</code>).</p></div>
-            <div class="module-card"><span class="module-code">M07 &middot; 4 Sessions</span><h4>Storyboards, Excel &amp; REST APIs</h4><p>Exploratory Matplotlib/Seaborn charts (<code>S01</code>), 300-DPI executive storyboard (<code>S02</code>), automated multi-tab <code>openpyxl</code> Excel workbooks with formulas (<code>S03</code>), and local REST API HTML briefings (<code>S04</code>).</p></div>
-            <div class="module-card"><span class="module-code">M08 &middot; 3 Sessions</span><h4>Portfolio Capstone &amp; Career Launch</h4><p>Reconcile <strong>4 sources</strong> (CSV, Excel, SQLite, JSON), verify Pandas vs SQLite parity (<code>₦4.66M</code> expired promo audit), present an 8-min walkthrough, and pass timed interview drills.</p></div>
+            <div class="module-card"><span class="module-code">M05 &middot; 4 Sessions</span><h4>JupyterLab, NumPy &amp; Pandas Practice</h4><p>Vectorised NumPy SLA notebook (<code>S01</code>), <em>MetroMed</em> CSV audit (<code>S02</code>), <code>.loc</code>/<code>.iloc</code> risk filters (<code>S03</code>), plus extra Pandas drill: <code>.assign()</code>, <code>np.select()</code>, ranking &amp; docs lookup (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M06 &middot; 4 Sessions</span><h4>Data Cleaning, Reshaping &amp; Merges</h4><p>Dirty <code>₦</code>/<code>TBD</code> currency &amp; timestamp dedup (<code>1,600 &rarr; 1,446</code>, <code>S01</code>), mixed dates &amp; features (<code>S02</code>), <code>groupby</code>/<code>pivot_table</code>/<code>melt()</code> (<code>S03</code>), and multi-table <code>merge</code> cardinality audits (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M07 &middot; 3 Sessions</span><h4>Analytical SQL with SQLite &amp; Python</h4><p>Query 5-table <code>kudapay_operations.db</code> (<code>S01</code>), catch 6 zero-settled merchants via <code>LEFT JOIN</code> (<code>S02</code>), and run CTEs, <code>DENSE_RANK()</code> &amp; parameterised <code>pd.read_sql_query</code> (<code>S03</code>).</p></div>
+            <div class="module-card"><span class="module-code">M08 &middot; 4 Sessions</span><h4>Inferential Statistics &amp; Intro ML</h4><p>Skew, IQR outliers &amp; <strong>95% confidence intervals</strong> (<code>S01</code>), <strong><code>scipy</code> A/B hypothesis tests</strong> (<code>S02</code>), correlation vs causation &amp; <code>LinearRegression</code> (<code>S03</code>), and classification pitfalls: leakage, overfitting &amp; F1 (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M09 &middot; 4 Sessions</span><h4>Storyboards, Excel &amp; REST APIs</h4><p>Matplotlib/Seaborn exploratory charts (<code>S01</code>), 300-DPI executive storyboard (<code>S02</code>), automated multi-tab <code>openpyxl</code> Excel pipelines (<code>S03</code>), and local REST API HTML briefings (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M10 &middot; 3 Sessions</span><h4>Portfolio Capstone &amp; Career Launch</h4><p>Reconcile <strong>4 sources</strong> (CSV, Excel, SQLite, JSON), verify Pandas vs SQLite parity + <strong>Welch <em>t</em>-test &amp; 95% CIs</strong>, deliver an 8-min walkthrough, and pass a live interview drill.</p></div>
           </div>
         </div>
 
         <div class="tier-panel" role="tabpanel" id="py-p3" aria-labelledby="py-t3" hidden>
           <div class="module-grid">
-            <div class="module-card"><span class="module-code">M09 &middot; 4 Sessions</span><h4>OOP, Clean Architecture &amp; <code>pytest</code></h4><p>Classes, dataclasses, composition boundaries, <code>pytest</code> fixtures &amp; mocking, <code>pyproject.toml</code>, <code>ruff</code> formatting &amp; static typing.</p></div>
-            <div class="module-card"><span class="module-code">M10 &middot; 4 Sessions</span><h4>Relational DBs &amp; SQLAlchemy 2.0 ORM</h4><p>Schema normalisation, indexing, PostgreSQL &amp; SQLite data layers, Alembic migrations, safe transactions &amp; eliminating N+1 queries.</p></div>
-            <div class="module-card"><span class="module-code">M11 &middot; 4 Sessions</span><h4>Modern REST APIs with FastAPI</h4><p>HTTP/REST design, OpenAPI docs, strict Pydantic request/response schemas, layered dependency injection, pagination &amp; API tests.</p></div>
-            <div class="module-card"><span class="module-code">M12 &middot; 4 Sessions</span><h4>Auth, RBAC &amp; OWASP API Security</h4><p>Argon2 password hashing, stateless JWT access/refresh tokens, role-based access control, preventing IDOR/BOLA flaws &amp; rate limiting.</p></div>
-            <div class="module-card"><span class="module-code">M13 &middot; 4 Sessions</span><h4>Docker, Observability &amp; API Capstone</h4><p>Multi-stage Dockerfiles, Compose stacks (App + DB), <code>.env</code> secrets hygiene, health checks, and deploying the <em>KudaPay Ledger</em> backend capstone.</p></div>
+            <div class="module-card"><span class="module-code">M11 &middot; 4 Sessions</span><h4>Architecture, <code>pytest</code> &amp; AI Review</h4><p>Layered <code>router &rarr; service &rarr; repo</code>, custom exceptions &amp; <code>logging</code> (<code>S01</code>), <code>pytest</code> + mutation testing (<code>S02</code>), fixtures, <code>tmp_path</code> &amp; mocking (<code>S03</code>), <code>pyproject.toml</code>, <code>ruff</code>, typing &amp; AI PR review (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M12 &middot; 4 Sessions</span><h4>3NF, SQLAlchemy 2.0 &amp; Migrations</h4><p>3NF schemas, FKs, indexes &amp; <code>EXPLAIN</code> (<code>S01</code>), typed SQLAlchemy 2.0 models (<code>S02</code>), ACID transfer rollbacks &amp; <code>Alembic</code> migrations (<code>S03</code>), fixing <code>N+1</code> storms (<code>13 &rarr; 2</code>) &amp; pagination (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M13 &middot; 4 Sessions</span><h4>Modern REST APIs with FastAPI</h4><p>HTTP/REST verbs &amp; FastAPI service (<code>S01</code>), strict Pydantic v2 <code>Create</code>/<code>Read</code> schemas &amp; validators (<code>S02</code>), <code>Depends(get_db)</code> filtering &amp; pagination (<code>S03</code>), and isolated <code>TestClient</code> integration tests (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M14 &middot; 4 Sessions</span><h4>Auth, RBAC &amp; OWASP API Security</h4><p><code>PBKDF2</code>/<code>Argon2id</code> password hashing (<code>S01</code>), <code>PyJWT</code> access/refresh tokens (<code>S02</code>), RBAC (<code>401</code> vs <code>403</code>) &amp; live <code>IDOR</code>/<code>BOLA</code> patching (<code>S03</code>), OWASP API Top 10, rate limits, CORS &amp; secret scanning (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M15 &middot; 4 Sessions</span><h4>Docker &amp; <em>KudaPay Ledger API</em> Capstone</h4><p>Multi-stage non-root <code>Dockerfile</code> &amp; Compose (<code>S01</code>), config hygiene, redacted JSON logs &amp; <code>/health</code> probes (<code>S02</code>), idempotent <strong><em>KudaPay Ledger API</em></strong> capstone (<code>S03</code>), audit, 8-min demo &amp; 4-bug interview fix (<code>S04</code>).</p></div>
           </div>
         </div>
 
@@ -979,10 +981,11 @@ def page_python() -> str:
         </div>
 
         <div class="education-cta reveal" style="margin-top:32px;">
-          <h4>Need Backend Mentoring Now — Or the Structured Phase 2 Path?</h4>
-          <p>Start immediately with <strong>Stage A Shared Core (M00–M03)</strong> or book bespoke <strong>1-to-1 Backend API &amp; Database</strong> sessions tailored to your active app or career transition.</p>
+          <h4>100% Built &amp; Ready Now — Structured 38-Session Track or Bespoke Coaching</h4>
+          <p>Enrol immediately in our complete <strong>38-session Secure Backend SWE Track (<code>M00–M04</code> + <code>M11–M15</code>)</strong>, skip ahead via the <strong>20-session Fast-Track (<code>M11–M15</code>)</strong>, or book bespoke Django / Node.js / SQL / NoSQL API mentoring.</p>
           <div class="cta" style="justify-content:center;">
             <a class="btn btn-primary" href="contact.html?topic=backend">Book Free 45-Min Backend Trial &rarr;</a>
+            <a class="btn btn-secondary" href="downloads/03_SWE_Secure_Backend_Engineering_Track.pdf" target="_blank" rel="noopener">Backend Track Roadmap PDF</a>
           </div>
         </div>
       </div>
@@ -1010,38 +1013,45 @@ def page_python() -> str:
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Track 1: Shared Python Core (M00–M03)</th>
-                <td>12 sessions &middot; 18 hrs (~6 wks)</td>
-                <td><strong>₦216,000</strong></td>
-                <td><strong>₦196,000</strong> (1&times;10h + 1&times;5h + 3&times;1h &middot; Save ₦20k)</td>
+                <th scope="row">Track 1: Shared Python Core (M00–M04)</th>
+                <td>18 sessions &middot; 27 hrs (~9 wks)</td>
+                <td><strong>₦324,000</strong></td>
+                <td><strong>₦289,000</strong> (2&times;10h + 1&times;5h + 2&times;1h &middot; Save ₦35k)</td>
                 <td>₦144,000/mo (~₦126k w/ packs)</td>
               </tr>
               <tr>
-                <th scope="row">Track 2 (Flagship): Data Analysis &amp; Automation (M00–M08)</th>
-                <td>28 sessions &middot; 42 hrs (~3.5 mos)</td>
-                <td><strong>₦504,000</strong></td>
-                <td><strong>₦444,000</strong> (4&times;10h + 2&times;1h &middot; Save ₦60k)</td>
+                <th scope="row">Track 2 (Flagship): Data, Stats &amp; ML (M00–M10)</th>
+                <td>40 sessions &middot; 60 hrs (~5 mos)</td>
+                <td><strong>₦720,000</strong></td>
+                <td><strong>₦630,000</strong> (6&times;10h &middot; Save ₦90k)</td>
                 <td>₦144,000/mo (~₦126k w/ packs)</td>
               </tr>
               <tr>
-                <th scope="row">Track 2B: Fast-Track Data Branch Only (M04–M08)</th>
-                <td>16 sessions &middot; 24 hrs (~2 mos)</td>
-                <td><strong>₦288,000</strong></td>
-                <td><strong>₦258,000</strong> (2&times;10h + 4&times;1h &middot; Save ₦30k)</td>
+                <th scope="row">Track 2B: Fast-Track Data Branch Only (M05–M10)</th>
+                <td>22 sessions &middot; 33 hrs (~2.75 mos)</td>
+                <td><strong>₦396,000</strong></td>
+                <td><strong>₦351,000</strong> (3&times;10h + 3&times;1h &middot; Save ₦45k)</td>
                 <td>₦144,000/mo (~₦126k w/ packs)</td>
               </tr>
               <tr>
-                <th scope="row">Track 3 (Preview): Secure Backend SWE (M00–M03 + M09–M13)</th>
-                <td>32 sessions &middot; 48 hrs (~4 mos)</td>
-                <td><strong>₦576,000</strong></td>
-                <td><strong>₦511,000</strong> (4&times;10h + 1&times;5h + 3&times;1h &middot; Save ₦65k)</td>
+                <th scope="row">Track 3 (Ready Now): Secure Backend SWE (M00–M04 + M11–M15)</th>
+                <td>38 sessions &middot; 57 hrs (~4.75 mos)</td>
+                <td><strong>₦684,000</strong></td>
+                <td><strong>₦604,000</strong> (5&times;10h + 1&times;5h + 2&times;1h &middot; Save ₦80k)</td>
                 <td>₦144,000/mo (~₦126k w/ packs)</td>
               </tr>
               <tr>
-                <th scope="row">Track 4: Complete Data + Backend Practitioner (M00–M13)</th>
-                <td>48 sessions &middot; 72 hrs (~6 mos)</td>
-                <td><strong>₦864,000</strong></td>
-                <td><strong>₦759,000</strong> (7&times;10h + 2&times;1h &middot; Save ₦105k)</td>
+                <th scope="row">Track 3B: Fast-Track Backend Branch Only (M11–M15)</th>
+                <td>20 sessions &middot; 30 hrs (~2.5 mos)</td>
+                <td><strong>₦360,000</strong></td>
+                <td><strong>₦315,000</strong> (3&times;10h &middot; Save ₦45k)</td>
+                <td>₦144,000/mo (~₦126k w/ packs)</td>
+              </tr>
+              <tr>
+                <th scope="row">Track 4: Complete Dual-Branch Practitioner (M00–M15)</th>
+                <td>60 sessions &middot; 90 hrs (~7.5 mos)</td>
+                <td><strong>₦1,080,000</strong></td>
+                <td><strong>₦945,000</strong> (9&times;10h &middot; Save ₦135k)</td>
                 <td>₦144,000/mo (~₦126k w/ packs)</td>
               </tr>
             </tbody>
@@ -1056,22 +1066,22 @@ def page_python() -> str:
             <span class="link">Open Brochure PDF &rarr;</span>
           </a>
           <a class="download-card" href="downloads/02_DATA_Python_for_Data_Analysis_and_Automation.pdf" target="_blank" rel="noopener">
-            <span class="dl-tag">Free PDF &middot; 28 Sessions</span>
-            <strong>Data Analysis Track Roadmap</strong>
-            <span class="small">Detailed module breakdown from Session 1 setup through the 4-source ZumaMart Capstone.</span>
-            <span class="link">Open Roadmap PDF &rarr;</span>
+            <span class="dl-tag">Free PDF &middot; 40 Sessions</span>
+            <strong>Data, Stats &amp; ML Track Roadmap</strong>
+            <span class="small">Pandas, SQL, scipy A/B tests, scikit-learn ML, automation &amp; 4-source ZumaMart Capstone.</span>
+            <span class="link">Open Data PDF &rarr;</span>
+          </a>
+          <a class="download-card" href="downloads/03_SWE_Secure_Backend_Engineering_Track.pdf" target="_blank" rel="noopener">
+            <span class="dl-tag">Free PDF &middot; 38 Sessions</span>
+            <strong>Secure Backend SWE Roadmap</strong>
+            <span class="small">pytest, SQLAlchemy 2.0, FastAPI, JWT/OWASP security, Docker &amp; KudaPay Ledger API.</span>
+            <span class="link">Open Backend PDF &rarr;</span>
           </a>
           <a class="download-card" href="downloads/00_Python_Roadmaps_Overview.pdf" target="_blank" rel="noopener">
-            <span class="dl-tag">Free PDF &middot; All Tracks</span>
+            <span class="dl-tag">Free PDF &middot; All 60 Sessions</span>
             <strong>Python Track Comparison Map</strong>
-            <span class="small">Visual flowchart comparing Core, Flagship Data, Backend SWE, and Dual Practitioner paths.</span>
+            <span class="small">Visual flowchart comparing Core (18), Data (40), Backend (38) &amp; Full (60) paths.</span>
             <span class="link">Open Overview PDF &rarr;</span>
-          </a>
-          <a class="download-card download-highlight" href="contact.html?topic=python">
-            <span class="dl-tag">Free 45-Min Call</span>
-            <strong>Book Your Python Trial</strong>
-            <span class="small">Test the browser workbench live and match your exact starting module with Adewale.</span>
-            <span class="link">Schedule Trial &rarr;</span>
           </a>
         </div>
       </div>
@@ -1091,7 +1101,7 @@ def page_python() -> str:
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-details-body">
-              No. Stage A Core (<code>M00-S01</code>) assumes zero prior coding—we install Python 3.12+, VS Code, and Git together live on screen share. If you already write Python functions, virtual environments, and Git commits comfortably, we verify your readiness during the trial and fast-track straight into <code>M04-S01</code>.
+              No. Stage A Core (<code>M00-S01</code>) assumes zero prior coding—we install Python 3.12+, VS Code, and Git together live on screen share. If you already write Python classes, virtual environments, and Git branches/PRs comfortably, we verify your readiness during the trial and fast-track straight into <code>M05-S01</code> (Data) or <code>M11-S01</code> (Backend).
             </div>
           </details>
 
@@ -1101,13 +1111,13 @@ def page_python() -> str:
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-details-body">
-              In the Data Analysis track (<code>M06</code>), standard SQL queries (<code>JOIN</code>, CTEs, <code>DENSE_RANK()</code>) run locally on SQLite with zero server setup and transfer directly to PostgreSQL and MySQL. Inside our 1-to-1 Backend Engineering coaching, we work directly across <strong>PostgreSQL, MySQL, SQLite, and MongoDB</strong> depending on what fits the system best.
+              In the Data Analysis track (<code>M07</code>), standard SQL queries (<code>JOIN</code>, CTEs, <code>DENSE_RANK()</code>) run locally on SQLite with zero server setup and transfer directly to PostgreSQL and MySQL. Inside our 1-to-1 Backend Engineering track (<code>M12</code>–<code>M15</code>) and bespoke coaching, we work across <strong>SQLite, PostgreSQL, MySQL, and MongoDB</strong> depending on what fits the system best.
             </div>
           </details>
 
           <details class="faq-item">
             <summary class="faq-trigger">
-              <span>Do I have to pay the entire track cost (₦444,000–₦504,000) upfront?</span>
+              <span>Do I have to pay the entire track cost (₦604,000–₦720,000) upfront?</span>
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-details-body">
@@ -1121,7 +1131,7 @@ def page_python() -> str:
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-details-body">
-              Any Windows 10/11, macOS 12+, or Linux laptop with <strong>8 GB+ RAM</strong> (16 GB comfortable for Docker in Backend) and 20 GB free SSD space works smoothly. All tools—Python, VS Code, Git, JupyterLab, NumPy, Pandas, SQLite, Matplotlib, Seaborn, and <code>openpyxl</code>—are 100% free and run offline.
+              Any Windows 10/11, macOS 12+, or Linux laptop with <strong>8 GB+ RAM</strong> (16 GB &amp; 40 GB SSD comfortable for Docker in <code>M15</code> Backend) and 20 GB free SSD space works smoothly. All tools—Python, VS Code, Git, JupyterLab, NumPy, Pandas, <code>scipy</code>, <code>scikit-learn</code>, SQLite, Matplotlib, Seaborn, <code>openpyxl</code>, <code>pytest</code>, SQLAlchemy, FastAPI, and Docker Compose—are 100% free.
             </div>
           </details>
 
@@ -1157,11 +1167,11 @@ def page_courses() -> str:
             "name": "Logicbase 1-to-1 Course Catalogue",
             "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Cybersecurity, Networking & Linux Coaching", "url": f"{BASE_URL}/cybersecurity.html"},
-                {"@type": "ListItem", "position": 2, "name": "Python for Data Analysis & Automation (28 Labs)", "url": f"{BASE_URL}/python.html"},
-                {"@type": "ListItem", "position": 3, "name": "1-to-1 Backend Engineering & APIs Coaching", "url": f"{BASE_URL}/python.html#backend"},
+                {"@type": "ListItem", "position": 2, "name": "Python for Data Analysis, Statistics & ML (40 Labs)", "url": f"{BASE_URL}/python.html"},
+                {"@type": "ListItem", "position": 3, "name": "Secure Backend Engineering SWE Track (38 Labs)", "url": f"{BASE_URL}/python.html#backend"},
                 {"@type": "ListItem", "position": 4, "name": "ISC2 CC Exam Prep Path (23 Sessions)", "url": f"{BASE_URL}/isc2-cc.html"},
                 {"@type": "ListItem", "position": 5, "name": "Chess, Board Games & Strategic Coaching", "url": f"{BASE_URL}/chess-and-strategy.html"},
-                {"@type": "ListItem", "position": 6, "name": "JavaScript & Phase 2 Structured Backend SWE (Coming Soon)", "url": f"{BASE_URL}/contact.html?topic=upcoming"},
+                {"@type": "ListItem", "position": 6, "name": "JavaScript & Modern Web Engineering (Coming Soon)", "url": f"{BASE_URL}/contact.html?topic=upcoming"},
             ],
         },
         _breadcrumb("1-to-1 Courses", "courses.html"),
@@ -1181,11 +1191,11 @@ def page_courses() -> str:
       <div class="container">
         <div class="filter-pills" id="catalogue-filters" role="group" aria-label="Filter courses by category">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Offerings (8)</button>
-          <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">Available Now (6)</button>
+          <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">Available Now (7)</button>
           <button type="button" class="filter-btn" data-filter="cyber" aria-pressed="false">Cybersecurity (2)</button>
-          <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python &amp; Backend (2)</button>
+          <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python &amp; Backend (3)</button>
           <button type="button" class="filter-btn" data-filter="strategy" aria-pressed="false">Chess &amp; Strategy (2)</button>
-          <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Coming Soon (2)</button>
+          <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Coming Soon (1)</button>
         </div>
         <p id="catalog-count" class="small" aria-live="polite" style="margin-bottom:20px; font-weight:600;">Showing 8 of 8 1-to-1 offerings</p>
 
@@ -1202,14 +1212,14 @@ def page_courses() -> str:
           </article>
 
           <article class="track-card catalog-card" data-tags="available python">
-            <span class="status-badge available">Available Now &middot; 28 Labs</span>
-            <h3>Python for Data Analysis &amp; Automation</h3>
-            <p>28 structured 1-to-1 live-coding labs covering Python 3.12+, Pandas, NumPy, SQLite SQL, visualisations, Excel/API automation &amp; portfolio Capstone.</p>
+            <span class="status-badge available">Available Now &middot; 40 Labs</span>
+            <h3>Python for Data Analysis, Statistics &amp; ML</h3>
+            <p>40 structured 1-to-1 live-coding labs covering Python 3.12+, OOP, Pandas, SQLite SQL, <code>scipy</code> A/B tests, <code>scikit-learn</code> ML, visualisations &amp; Excel/API automation.</p>
             <ul class="feature-benefits">
-              <li>Day-1 GitHub repo, PEP 257 docstrings &amp; offline checkers</li>
-              <li>16-session Fast-Track available for coders</li>
+              <li>Day-1 GitHub repo, AI/docs review &amp; PEP 257 docstrings</li>
+              <li>22-session Fast-Track (<code>M05–M10</code>) for coders</li>
             </ul>
-            <p style="margin-top:16px;"><a class="link" href="python.html">Explore 28-session Python track &rarr;</a></p>
+            <p style="margin-top:16px;"><a class="link" href="python.html">Explore 40-session Data track &rarr;</a></p>
           </article>
 
           <article class="track-card catalog-card" data-tags="available python">
@@ -1256,15 +1266,15 @@ def page_courses() -> str:
             <p style="margin-top:16px;"><a class="link" href="chess-and-strategy.html#kids">See young learner curriculum &rarr;</a></p>
           </article>
 
-          <article class="track-card catalog-card upcoming-card" data-tags="upcoming">
-            <span class="status-badge coming-soon">Phase 2 Track &middot; 20 Sessions</span>
-            <h3>Secure Backend SWE Structured Track (M09–M13)</h3>
-            <p>Formal 20-session sequel to our Stage A Core: OOP, <code>pytest</code>, SQLAlchemy, FastAPI, Argon2/JWT/OWASP API security, Docker &amp; KudaPay Ledger Capstone.</p>
+          <article class="track-card catalog-card" data-tags="available python">
+            <span class="status-badge available">Available Now &middot; 38 Labs</span>
+            <h3>Secure Backend SWE Structured Track (M11–M15)</h3>
+            <p>Complete 38-session track (18 Core + 20 Backend): <code>pytest</code>, 3NF/SQLAlchemy 2.0/Alembic, FastAPI, Argon2/JWT/RBAC/OWASP API security, Docker &amp; KudaPay Ledger API.</p>
             <ul class="feature-benefits">
-              <li>Start Stage A Core (12 sessions) or live Backend coaching now</li>
-              <li>Offline self-checking test suites included</li>
+              <li>20-session Fast-Track (<code>M11–M15</code>) for experienced coders</li>
+              <li>Live exploit-and-patch security labs included</li>
             </ul>
-            <p style="margin-top:16px;"><a class="link" href="python.html#backend">Preview M09–M13 or start Stage A &rarr;</a></p>
+            <p style="margin-top:16px;"><a class="link" href="python.html#backend">Explore 38-session Backend track &rarr;</a></p>
           </article>
 
           <article class="track-card catalog-card upcoming-card" data-tags="upcoming">
@@ -2124,11 +2134,11 @@ def page_contact() -> str:
             <div class="intent-options">
               <label class="intent-label" for="intent-python">
                 <input id="intent-python" type="radio" name="intent" value="python" required />
-                <span>Python for Data Analysis &amp; Automation (Free 45-Min Trial)</span>
+                <span>Python for Data Analysis, Statistics &amp; ML (Free 45-Min Trial)</span>
               </label>
               <label class="intent-label" for="intent-backend">
                 <input id="intent-backend" type="radio" name="intent" value="backend" required />
-                <span>1-to-1 Backend Engineering &amp; APIs — Python/Node.js &amp; SQL/NoSQL (Free 45-Min Trial)</span>
+                <span>Secure Backend Engineering &amp; APIs — 38-Session Track or Bespoke (Free 45-Min Trial)</span>
               </label>
               <label class="intent-label" for="intent-cyber">
                 <input id="intent-cyber" type="radio" name="intent" value="cyber" required />
@@ -2148,7 +2158,7 @@ def page_contact() -> str:
               </label>
               <label class="intent-label" for="intent-upcoming">
                 <input id="intent-upcoming" type="radio" name="intent" value="upcoming" required />
-                <span>Upcoming 1-to-1 Courses Waitlist (JavaScript &amp; Phase 2 Structured Backend)</span>
+                <span>Upcoming 1-to-1 Courses Waitlist (JavaScript &amp; Modern Web Engineering)</span>
               </label>
               <label class="intent-label" for="intent-software">
                 <input id="intent-software" type="radio" name="intent" value="software" required />
