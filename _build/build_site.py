@@ -703,7 +703,7 @@ def page_cybersecurity() -> str:
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-details-body">
-              No. Module M00 starts from hardware, binary/hex, file headers, and setting up your workstation together live on screen share. If you already hold IT or networking fundamentals, we verify what you know during your trial and let you skip redundant foundation modules.
+              No. Module M00 starts from hardware, binary/hex, file headers, and setting up your workstation together live on screen share. If you already hold IT, networking, Linux, or security fundamentals, you take our <strong>free 3-part AI-proof Placement &amp; Exemption Gate</strong> after the trial (offline SHA-256 HTML exam &ge; 80% Attempt 1 + hands-on challenge + 5-min live no-AI defence) covering Tier 1–3 (<code>CS-EXEMPT-TIER1..3</code> with per-module partial-skip credit) or individual prerequisite modules <code>M00</code>–<code>M14</code>.
             </div>
           </details>
 
@@ -838,7 +838,7 @@ def page_isc2_cc() -> str:
               <tr><th>Stage &amp; Domain</th><th>Weight</th><th>Sessions Included</th><th>What You Actually Do Live</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Optional Stage 0</strong><br>Zero-Tech Pre-Sprint</td><td>Prep</td><td><code>M00-S01</code> + <code>M02-S01..S06</code> (7 sess.)</td><td>Laptop setup, OSI/TCP-IP, ARP, IPv4 subnetting, TCP/UDP ports, DNS &amp; DHCP in Wireshark/Packet Tracer <em>(skip if you already know networking basics)</em>.</td></tr>
+              <tr><td><strong>Optional Stage 0</strong><br>Zero-Tech Pre-Sprint</td><td>Prep</td><td><code>M00-S01</code> + <code>M02-S01..S06</code> (7 sess.)</td><td>Laptop setup, OSI/TCP-IP, ARP, IPv4 subnetting, TCP/UDP ports, DNS &amp; DHCP in Wireshark/Packet Tracer <em>(waive via our free 3-part <code>CS-EXEMPT-ISC2-NET</code> Stage 0 Networking Waiver Check)</em>.</td></tr>
               <tr><td><strong>Stage 1 &middot; Domain 1</strong><br>Security Principles</td><td>26%</td><td><code>M04-S01..S04</code> + <code>M20-S01..S02</code> (6 sess.)</td><td>CIA/DAD, AAA &amp; Non-Repudiation, Defence-in-Depth, Control Categories, Ethics &amp; Cyber Law, Policies/Standards &amp; Quantitative/Qualitative Risk.</td></tr>
               <tr><td><strong>Stage 2 &middot; Domain 3</strong><br>Access Controls</td><td>22%</td><td><code>M09-S01</code>, <code>M09-S03</code> (2 sess.)</td><td>Know/Have/Are MFA factors, TOTP visualiser, physical/logical controls, DAC/MAC/RBAC/ABAC, PAM/JIT, JML &amp; Zero Trust access reviews.</td></tr>
               <tr><td><strong>Stage 3 &middot; Domain 4</strong><br>Network Security</td><td>24%</td><td><code>M10-S01..S05</code> (5 sess.)</td><td>VLAN 802.1Q segmentation, DMZ design, Stateless ACLs vs Stateful NGFWs, VPNs (WireGuard/IPsec), Suricata IDS/IPS &amp; WPA2/WPA3 switch hardening.</td></tr>
@@ -850,7 +850,7 @@ def page_isc2_cc() -> str:
 
         <div class="education-cta reveal">
           <h4>Exam-Day Blueprint + Next Step</h4>
-          <p>Official exam format: <strong>100 multiple-choice questions &middot; 2 hours &middot; linear navigation (no going back) &middot; 700/1000 passing score</strong>. Download the complete printable path or book your 45-minute trial to check whether you need the 23-session or 30-session start.</p>
+          <p>Official exam format: <strong>100 multiple-choice questions &middot; 2 hours &middot; linear navigation (no going back) &middot; 700/1000 passing score</strong>. Download the complete printable path or book your 45-minute trial—and take the free 3-part <code>CS-EXEMPT-ISC2-NET</code> Stage 0 Waiver Check (offline exam &ge; 80% Attempt 1 + hands-on challenge + 5-min live defence) if you already know networking basics and want the direct 23-session start.</p>
           <div class="cta" style="justify-content:center;">
             <a class="btn btn-primary" href="contact.html?topic=isc2">Book 45-Min Trial Session</a>
             <a class="btn btn-secondary" href="downloads/09_ISC2_CC_Exam_Prep_Path.pdf" target="_blank" rel="noopener">Download ISC2 CC PDF Syllabus</a>
@@ -982,7 +982,7 @@ def page_python() -> str:
 
         <div class="education-cta reveal" style="margin-top:32px;">
           <h4>100% Built &amp; Ready Now — Structured 38-Session Track or Bespoke Coaching</h4>
-          <p>Enrol immediately in our complete <strong>38-session Secure Backend SWE Track (<code>M00–M04</code> + <code>M11–M15</code>)</strong>, skip ahead via the <strong>20-session Fast-Track (<code>M11–M15</code>)</strong>, or book bespoke Django / Node.js / SQL / NoSQL API mentoring.</p>
+          <p>Enrol immediately in our complete <strong>38-session Secure Backend SWE Track (<code>M00–M04</code> + <code>M11–M15</code>)</strong>, skip ahead via the <strong>20-session Fast-Track (<code>M11–M15</code>)</strong> after passing our free 3-part <code>PY-EXEMPT-CORE</code> gate (with per-module partial-skip credit across <code>M00</code>–<code>M04</code>), or book bespoke Django / Node.js / SQL / NoSQL API mentoring.</p>
           <div class="cta" style="justify-content:center;">
             <a class="btn btn-primary" href="contact.html?topic=backend">Book Free 45-Min Backend Trial &rarr;</a>
             <a class="btn btn-secondary" href="downloads/03_SWE_Secure_Backend_Engineering_Track.pdf" target="_blank" rel="noopener">Backend Track Roadmap PDF</a>
@@ -1101,7 +1101,7 @@ def page_python() -> str:
               <span class="faq-icon" aria-hidden="true"></span>
             </summary>
             <div class="faq-details-body">
-              No. Stage A Core (<code>M00-S01</code>) assumes zero prior coding—we install Python 3.12+, VS Code, and Git together live on screen share. If you already write Python classes, virtual environments, and Git branches/PRs comfortably, we verify your readiness during the trial and fast-track straight into <code>M05-S01</code> (Data) or <code>M11-S01</code> (Backend).
+              No. Stage A Core (<code>M00-S01</code>) assumes zero prior coding—we install Python 3.12+, VS Code, and Git together live on screen share. If you already write Python classes, virtual environments, and Git branches/PRs comfortably, take our <strong>free 3-part AI-proof Placement &amp; Exemption Gate</strong> after the trial (offline SHA-256 HTML exam &ge; 80% Attempt 1 + hands-on challenge + 5-min live no-AI defence): <code>PY-EXEMPT-CORE</code> skips Core into <code>M05-S01</code> (Data) or <code>M11-S01</code> (Backend) with per-module partial-skip credit, and individual gates cover <code>M00</code>–<code>M09</code> &amp; <code>M11</code>–<code>M14</code> (capstones <code>M10</code> and <code>M15</code> are always built live).
             </div>
           </details>
 
