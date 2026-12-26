@@ -8,10 +8,10 @@
   <title>1-to-1 Courses Catalogue | Cybersecurity, Python, Backend & Chess | Logicbase</title>
   <link rel="canonical" href="https://baselogic.dev/courses.html" />
   <link rel="icon" type="image/png" href="logicbase-logo.png" />
-  <meta name="description" content="Browse all active and upcoming strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, Python Data Analysis, Backend APIs, ISC2 CC, Chess & JavaScript." />
+  <meta name="description" content="Browse all 8 active strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, Python Data Analysis, Secure Backend SWE, TypeScript &amp; Node.js Backend Systems, ISC2 CC &amp; Chess." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="1-to-1 Courses Catalogue | Cybersecurity, Python, Backend & Chess | Logicbase" />
-  <meta property="og:description" content="Browse all active and upcoming strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, Python Data Analysis, Backend APIs, ISC2 CC, Chess & JavaScript." />
+  <meta property="og:title" content="1-to-1 Courses Catalogue | Cybersecurity, Python, TypeScript &amp; Chess | Logicbase" />
+  <meta property="og:description" content="Browse all 8 active strictly 1-to-1 lab-first courses at Logicbase: Cybersecurity career tracks, Python Data Analysis, Secure Backend SWE, TypeScript &amp; Node.js Backend Systems, ISC2 CC &amp; Chess." />
   <meta property="og:url" content="https://baselogic.dev/courses.html" />
   <meta property="og:image" content="https://baselogic.dev/logicbase-logo.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -58,8 +58,8 @@
     {
       "@type": "ListItem",
       "position": 6,
-      "name": "JavaScript & Modern Web Engineering (Coming Soon)",
-      "url": "https://baselogic.dev/contact.html?topic=upcoming"
+      "name": "TypeScript & Node.js Backend Systems Engineering (60 Labs)",
+      "url": "https://baselogic.dev/typescript.html"
     }
   ]
 }
@@ -112,6 +112,7 @@
             <li><a href="courses.html" aria-current="page">All 1-to-1 Courses</a></li>
             <li><a href="cybersecurity.html">Cybersecurity &amp; Networking</a></li>
             <li><a href="python.html">Python, Data &amp; Backend (60 Labs)</a></li>
+            <li><a href="typescript.html">TypeScript &amp; Node.js Backend (60 Labs)</a></li>
             <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
             <li><a href="chess-and-strategy.html">Chess, Board Games &amp; Kids</a></li>
             <li><a href="track-selector.html">Cyber Track Matcher</a></li>
@@ -148,11 +149,10 @@
       <div class="container">
         <div class="filter-pills" id="catalogue-filters" role="group" aria-label="Filter courses by category">
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Offerings (8)</button>
-          <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">Available Now (7)</button>
+          <button type="button" class="filter-btn" data-filter="available" aria-pressed="false">Available Now (8)</button>
           <button type="button" class="filter-btn" data-filter="cyber" aria-pressed="false">Cybersecurity (2)</button>
-          <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python &amp; Backend (3)</button>
+          <button type="button" class="filter-btn" data-filter="coding" aria-pressed="false">Python, TS &amp; Backend (4)</button>
           <button type="button" class="filter-btn" data-filter="strategy" aria-pressed="false">Chess &amp; Strategy (2)</button>
-          <button type="button" class="filter-btn" data-filter="upcoming" aria-pressed="false">Coming Soon (1)</button>
         </div>
         <p id="catalog-count" class="small" aria-live="polite" style="margin-bottom:20px; font-weight:600;">Showing 8 of 8 1-to-1 offerings</p>
 
@@ -168,7 +168,7 @@
             <p style="margin-top:16px;"><a class="link" href="cybersecurity.html">Explore full 114-session curriculum &rarr;</a></p>
           </article>
 
-          <article class="track-card catalog-card" data-tags="available python">
+          <article class="track-card catalog-card" data-tags="available coding">
             <span class="status-badge available">Available Now &middot; 40 Labs</span>
             <h3>Python for Data Analysis, Statistics &amp; ML</h3>
             <p>40 structured 1-to-1 live-coding labs covering Python 3.12+, OOP, Pandas, SQLite SQL, <code>scipy</code> A/B tests, <code>scikit-learn</code> ML, visualisations &amp; Excel/API automation.</p>
@@ -179,7 +179,7 @@
             <p style="margin-top:16px;"><a class="link" href="python.html">Explore 40-session Data track &rarr;</a></p>
           </article>
 
-          <article class="track-card catalog-card" data-tags="available python">
+          <article class="track-card catalog-card" data-tags="available coding">
             <span class="status-badge available">Available Now &middot; 1-to-1</span>
             <h3>Backend Engineering &amp; APIs Coaching</h3>
             <p>Project-driven 1-to-1 coaching on REST APIs (Django, FastAPI, Node.js/NestJS), SQL &amp; NoSQL databases (PostgreSQL, MySQL, SQLite, MongoDB), and Auth.</p>
@@ -223,7 +223,7 @@
             <p style="margin-top:16px;"><a class="link" href="chess-and-strategy.html#kids">See young learner curriculum &rarr;</a></p>
           </article>
 
-          <article class="track-card catalog-card" data-tags="available python">
+          <article class="track-card catalog-card" data-tags="available coding">
             <span class="status-badge available">Available Now &middot; 38 Labs</span>
             <h3>Secure Backend SWE Structured Track (M11–M15)</h3>
             <p>Complete 38-session track (18 Core + 20 Backend): <code>pytest</code>, 3NF/SQLAlchemy 2.0/Alembic, FastAPI, Argon2/JWT/RBAC/OWASP API security, Docker &amp; KudaPay Ledger API.</p>
@@ -234,15 +234,15 @@
             <p style="margin-top:16px;"><a class="link" href="python.html#backend">Explore 38-session Backend track &rarr;</a></p>
           </article>
 
-          <article class="track-card catalog-card upcoming-card" data-tags="upcoming">
-            <span class="status-badge coming-soon">Coming Soon &middot; 1-to-1</span>
-            <h3>JavaScript &amp; Modern Web Engineering</h3>
-            <p>Semantic HTML, modern responsive CSS, core JavaScript, DOM events, async APIs, and accessible frontend fundamentals without shortcuts.</p>
+          <article class="track-card catalog-card" data-tags="available coding">
+            <span class="status-badge available">Available Now &middot; 60 Labs &middot; Zero Frontend</span>
+            <h3>TypeScript &amp; Node.js Backend Systems Engineering</h3>
+            <p>60 structured 1-to-1 backend labs: JS &amp; Strict TS Core (20), Express 5/Prisma/MongoDB/Auth/Docker &amp; <em>PayBridge</em> (20), plus Enterprise NestJS 11/Redis/BullMQ/WebSockets/OTel &amp; <em>PulseDesk</em> (20).</p>
             <ul class="feature-benefits">
-              <li>Understand how browsers &amp; state truly work</li>
-              <li>Real UI builds &amp; browser debugging drills</li>
+              <li>16 free 3-part AI-proof Placement &amp; Exemption Gates</li>
+              <li>Zero-dependency offline Node.js <code>.mjs</code> checkers</li>
             </ul>
-            <p style="margin-top:16px;"><a class="link" href="contact.html?topic=upcoming">Join early interest list &rarr;</a></p>
+            <p style="margin-top:16px;"><a class="link" href="typescript.html">Explore 60-session Backend track &rarr;</a></p>
           </article>
         </div>
       </div>
@@ -260,6 +260,7 @@
         <a href="courses.html">All 1-to-1 Courses</a>
         <a href="cybersecurity.html">Cybersecurity Academy</a>
         <a href="python.html">Python, Data &amp; Backend</a>
+        <a href="typescript.html">TypeScript &amp; Node.js Backend</a>
         <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
         <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
         <a href="track-selector.html">Cyber Track Matcher</a>
@@ -268,6 +269,7 @@
       <div class="footer-links" aria-label="Hire &amp; Resources">
         <a href="software.html">Software Studio (Hire Me)</a>
         <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Tuition PDF</a>
+        <a href="downloads/LogicBase_TypeScript_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">TypeScript Tuition PDF</a>
         <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity PDF</a>
         <a href="about.html">About Adewale</a>
         <a href="contact.html">Book a Call / Contact</a>

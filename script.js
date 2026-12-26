@@ -203,11 +203,12 @@ const formStatus = document.getElementById('form-status');
 const INTENT_LABELS = {
   cyber: 'Cybersecurity, Networking & Linux (45-Min Trial)',
   python: 'Python for Data Analysis & Automation (Free 45-Min Trial)',
+  typescript: 'TypeScript & Node.js Backend Systems — Express 5 & NestJS 11 (Free 45-Min Trial)',
   backend: '1-to-1 Backend Engineering & APIs — Python/Node.js & SQL/NoSQL (Free 45-Min Trial)',
   isc2: 'ISC2 CC 23-Session Exam Prep (45-Min Trial)',
   uni: 'University / Coursework Lab Support (1-to-1)',
   chess: 'Chess, Board Games & Young Learners (1-to-1)',
-  upcoming: 'Upcoming 1-to-1 Courses Waitlist (JavaScript & Phase 2 Structured Backend)',
+  upcoming: 'Future 1-to-1 Technical Courses Interest List',
   software: 'Custom Software Engineering Project'
 };
 
@@ -225,6 +226,8 @@ if (contactForm) {
       msgEl.value = `Hi Adewale, I completed the Logicbase Track Matcher and matched with [${track}]. I would like to book a 45-minute hands-on trial session.`;
     } else if (topic === 'python') {
       msgEl.value = 'Hi Adewale, I would like to book the free 45-minute Python for Data Analysis & Automation trial session (Operation Revenue Leak).';
+    } else if (topic === 'typescript') {
+      msgEl.value = 'Hi Adewale, I would like to book the free 45-minute TypeScript & Node.js Backend Systems trial session (Operation Webhook Storm).';
     } else if (topic === 'backend') {
       msgEl.value = 'Hi Adewale, I am interested in 1-to-1 Backend Engineering & API coaching (Python/Node.js & SQL/NoSQL). Let us schedule a 45-minute trial.';
     } else if (topic === 'isc2') {
@@ -232,7 +235,7 @@ if (contactForm) {
     } else if (topic === 'chess') {
       msgEl.value = 'Hi Adewale, I am interested in 1-to-1 Chess / Strategy Board Games coaching.';
     } else if (topic === 'upcoming') {
-      msgEl.value = 'Hi Adewale, please add me to the early interest list for JavaScript & Modern Web or the Phase 2 structured Backend SWE curriculum.';
+      msgEl.value = 'Hi Adewale, please notify me when new structured 1-to-1 engineering tracks launch at Logicbase.';
     } else if (topic === 'software') {
       msgEl.value = 'Hi Adewale, I would like to discuss a custom software engineering or EdTech build.';
     }

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="index, follow" />
+  <title>1-to-1 TypeScript &amp; Node.js Backend Systems Engineering | Logicbase</title>
+  <link rel="canonical" href="https://baselogic.dev/typescript.html" />
+  <link rel="icon" type="image/png" href="logicbase-logo.png" />
+  <meta name="description" content="Zero-frontend 1-to-1 coaching in TypeScript, Node.js, Express 5, NestJS 11, SQL/Prisma, MongoDB, Redis, BullMQ, WebSockets, OWASP security &amp; Docker. Transparent NGN tuition &amp; free 45-min trial." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="1-to-1 TypeScript &amp; Node.js Backend Systems Engineering | Logicbase" />
+  <meta property="og:description" content="Zero-frontend 1-to-1 coaching in TypeScript, Node.js, Express 5, NestJS 11, SQL/Prisma, MongoDB, Redis, BullMQ, WebSockets, OWASP security &amp; Docker. Transparent NGN tuition &amp; free 45-min trial." />
+  <meta property="og:url" content="https://baselogic.dev/typescript.html" />
+  <meta property="og:image" content="https://baselogic.dev/logicbase-logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Logicbase 1-to-1 TypeScript & Node.js Backend Systems Engineering",
+  "description": "100% Backend & Systems (zero frontend) 60-session 1-to-1 coaching covering JS & Strict TypeScript Core, Express 5/Prisma/MongoDB/Auth/Docker (PayBridge Capstone), and Enterprise NestJS 11/Redis/BullMQ/WebSockets/OTel (PulseDesk Capstone).",
+  "provider": {
+    "@type": "Organization",
+    "name": "Logicbase Software & Educational Services",
+    "url": "https://baselogic.dev/"
+  },
+  "courseMode": "online",
+  "educationalLevel": "Beginner to Senior Backend Engineer"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://baselogic.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "TypeScript & Node.js Backend",
+      "item": "https://baselogic.dev/typescript.html"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="nav-shell">
+    <div class="container nav">
+      <div class="brand">
+        <a href="index.html" aria-label="Logicbase Home">
+          <picture><source srcset="assets/logicbase-logo.webp" type="image/webp" /><img src="assets/logicbase-logo-sm.png" alt="Logicbase Software &amp; Education Logo" class="brand-logo" width="198" height="96" fetchpriority="high" /></picture>
+        </a>
+        <span class="sr-only">Logicbase Software &amp; 1-to-1 Education</span>
+      </div>
+
+      <button type="button" class="nav-toggle" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html">Home</a>
+
+        <div class="nav-dropdown">
+          <button type="button" class="nav-dropdown-trigger is-current" aria-expanded="false" aria-controls="courses-dropdown">
+            Learn <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <ul id="courses-dropdown" class="nav-dropdown-menu" hidden>
+            <li><a href="courses.html">All 1-to-1 Courses</a></li>
+            <li><a href="cybersecurity.html">Cybersecurity &amp; Networking</a></li>
+            <li><a href="python.html">Python, Data &amp; Backend (60 Labs)</a></li>
+            <li><a href="typescript.html" aria-current="page">TypeScript &amp; Node.js Backend (60 Labs)</a></li>
+            <li><a href="isc2-cc.html">ISC2 CC Exam Prep (23 Labs)</a></li>
+            <li><a href="chess-and-strategy.html">Chess, Board Games &amp; Kids</a></li>
+            <li><a href="track-selector.html">Cyber Track Matcher</a></li>
+          </ul>
+        </div>
+
+        <a href="software.html">Software Studio</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+
+        <div class="nav-actions">
+          <a class="btn btn-primary btn-sm" href="contact.html">Book a Call</a>
+          <button type="button" id="theme-toggle" class="theme-btn" aria-label="Switch to dark mode" aria-pressed="false">
+            <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> <span aria-hidden="true">/</span>
+          <a href="courses.html">1-to-1 Courses</a> <span aria-hidden="true">/</span>
+          <span>TypeScript &amp; Node.js Backend</span>
+        </nav>
+        <span class="status-badge available">Zero Frontend &middot; Strictly 1-to-1 &middot; 60 Built Labs</span>
+        <h1>TypeScript &amp; Node.js Backend Systems Engineering</h1>
+        <p class="lede">Master real backend systems with zero CSS, React, or DOM distraction. Go from JavaScript runtime basics and strict TypeScript through Express 5, PostgreSQL/Prisma, MongoDB, OWASP hardening, NestJS 11, Redis, BullMQ, WebSockets, and Docker—building live in 1-to-1 sessions.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="contact.html?topic=typescript">Book Free 45-Min TS Trial</a>
+          <a class="btn btn-secondary" href="downloads/LogicBase_TypeScript_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Programme &amp; Tuition PDF</a>
+          <a class="btn btn-ghost" href="downloads/02_EXPRESS_Practical_Node_Backend_Track.pdf" target="_blank" rel="noopener">Express Roadmap PDF</a>
+          <a class="btn btn-ghost" href="downloads/03_NESTJS_Enterprise_Distributed_Systems_Track.pdf" target="_blank" rel="noopener">NestJS Roadmap PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Full Curriculum Transparency &middot; v1.1 Complete</p>
+          <h2>60 Built Backend Labs + Trial Workbench — Inspect Every Stage</h2>
+          <p class="lede">Every session across Stage A Core (20), Stage B Express 5 &amp; <em>PayBridge</em> (20), and Stage C Enterprise NestJS 11 &amp; <em>PulseDesk</em> (20) is <strong>100% built and ready now</strong>—with adaptive Core Floor, Target &amp; Stretch labs and zero-dependency offline <code>.mjs</code> checkers.</p>
+        </div>
+
+        <div class="tier-tabs" id="ts-tier-tabs" role="tablist" aria-label="TypeScript Curriculum Stages">
+          <button type="button" class="tier-tab-btn" role="tab" id="ts-t1" aria-selected="true" aria-controls="ts-p1">Stage A: Shared JS &amp; TS Core (M00–M04 · 20)</button>
+          <button type="button" class="tier-tab-btn" role="tab" id="ts-t2" aria-selected="false" aria-controls="ts-p2">Stage B: Level 1 Express &amp; PayBridge (M05–M09 · 20)</button>
+          <button type="button" class="tier-tab-btn" role="tab" id="ts-t3" aria-selected="false" aria-controls="ts-p3">Stage C: Level 2 NestJS 11 &amp; PulseDesk (M10–M14 · 20)</button>
+          <button type="button" class="tier-tab-btn" role="tab" id="ts-t4" aria-selected="false" aria-controls="ts-p4">Free 45-Min Trial: Operation Webhook Storm</button>
+        </div>
+
+        <div class="tier-panel" role="tabpanel" id="ts-p1" aria-labelledby="ts-t1">
+          <div class="module-grid">
+            <div class="module-card"><span class="module-code">M00 &middot; 3 Sessions</span><h4>Node.js LTS, GitHub Day-1 &amp; RegExp</h4><p>VS Code &amp; <code>my-typescript-journey</code> repo (<code>S01</code>), coercion traps (<code>S02</code>), minor-unit money, <code>BigInt</code>, ISO dates &amp; linear-time ReDoS-safe <code>RegExp</code> (<code>S03</code>).</p></div>
+            <div class="module-card"><span class="module-code">M01 &middot; 4 Sessions</span><h4>Control Flow, Closures &amp; Debugger</h4><p><code>===</code>, <code>??</code> &amp; guard clauses (<code>S01</code>), loops &amp; accumulators (<code>S02</code>), lexical closures &amp; VS Code breakpoints (<code>S03</code>), and <code>try/catch/finally</code> bug hunt (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M02 &middot; 4 Sessions</span><h4>HOFs, Prototype Safety, ESM &amp; AI Audit</h4><p>Immutable array pipelines (<code>S01</code>), <code>Map</code>/<code>Set</code> &amp; Prototype Pollution guards (<code>S02</code>), <code>ESM</code> vs <code>CJS</code> &amp; TSDoc (<code>S03</code>), and <strong>Verify-First Docs &amp; AI Code Audit</strong> (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M03 &middot; 3 Sessions</span><h4>Event Loop, Async I/O &amp; <em>SwiftHaul</em> CLI</h4><p>Microtasks, <code>Promise.allSettled</code> (<code>S01</code>), <code>fs/promises</code>, <code>fetch</code>, <code>.env</code> &amp; Git branches/PRs (<code>S02</code>), and the <strong><em>SwiftHaul</em> Async Parcel Dispatch CLI</strong> (<code>S03</code>).</p></div>
+            <div class="module-card"><span class="module-code">M04 &middot; 6 Sessions</span><h4>Strict TypeScript Deep Dive</h4><p>Strict <code>tsconfig</code> &amp; <code>unknown</code> (<code>S01</code>), discriminated unions &amp; <code>Result&lt;T,E&gt;</code> (<code>S02</code>), generics &amp; mapped types (<code>S03</code>), erasure &amp; Zod (<code>S04</code>), <code>#private</code> OOP, decorators, recursion &amp; async generators (<code>S05</code>), and Core Clinic (<code>S06</code>).</p></div>
+          </div>
+        </div>
+
+        <div class="tier-panel" role="tabpanel" id="ts-p2" aria-labelledby="ts-t2" hidden>
+          <div class="module-grid">
+            <div class="module-card"><span class="module-code">M05 &middot; 4 Sessions</span><h4>Express 5, Zod, Pino &amp; Testing</h4><p>HTTP/REST &amp; Express 5 + TS (<code>S01</code>), middleware, Zod validation &amp; arity-4 error masking (<code>S02</code>), layered services &amp; Pino redaction (<code>S03</code>), Vitest/Supertest, ESLint/Prettier &amp; <code>npm ci</code> (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M06 &middot; 4 Sessions</span><h4>Raw SQL, Prisma, ACID &amp; MongoDB</h4><p><code>3NF</code>, raw SQL joins, indexes &amp; <code>EXPLAIN</code> (<code>S01</code>), Prisma pooling, <code>select</code>/<code>omit</code> &amp; safe <code>$queryRaw</code> (<code>S02</code>), ACID, idempotency, <code>N+1</code> &amp; keyset pagination (<code>S03</code>), MongoDB &amp; NoSQLi (<code>$ne</code>) defence (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M07 &middot; 4 Sessions</span><h4>Auth, OAuth2/OIDC, RBAC &amp; OWASP</h4><p><code>Argon2</code>/<code>scrypt</code> &amp; timing-safe checks (<code>S01</code>), JWT refresh rotation, sessions &amp; OAuth2/OIDC PKCE (<code>S02</code>), RBAC &amp; live IDOR/BOLA exploit-and-patch (<code>S03</code>), OWASP API Top 10, Mass Assignment, Helmet, CORS &amp; <code>npm audit</code> (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M08 &middot; 4 Sessions</span><h4>OpenAPI, Streams, Workers &amp; Docker</h4><p>OpenAPI 3.1 from Zod (<code>S01</code>), <code>Buffer</code>/Streams, <code>worker_threads</code> &amp; <code>SIGTERM</code> (<code>S02</code>), multi-stage non-root <code>Dockerfile</code>, Compose, <code>trust proxy</code>/TLS &amp; ref CI (<code>S03</code>), <code>/health/live</code> vs <code>/health/ready</code> &amp; correlation IDs (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M09 &middot; 4 Sessions</span><h4><em>PayBridge</em> Fintech API Capstone</h4><p>ERD/ADR &amp; scaffold (<code>S01</code>), Auth, double-entry ACID wallets &amp; MongoDB audit trail (<code>S02</code>), Supertest QA, OWASP audit &amp; Compose (<code>S03</code>), live demo &amp; mock backend interview (<code>S04</code>). <em>Never skipped.</em></p></div>
+          </div>
+        </div>
+
+        <div class="tier-panel" role="tabpanel" id="ts-p3" aria-labelledby="ts-t3" hidden>
+          <div class="module-grid">
+            <div class="module-card"><span class="module-code">M10 &middot; 4 Sessions</span><h4>NestJS 11 DI, DTOs &amp; Lifecycle</h4><p>Modules, providers &amp; DI container (+ Fastify note, <code>S01</code>), <code>class-validator</code> vs <code>nestjs-zod</code> &amp; Swagger (<code>S02</code>), Middleware/Guards/Interceptors/Filters lifecycle (<code>S03</code>), typed config, <code>nestjs-pino</code> &amp; unit testing (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M11 &middot; 4 Sessions</span><h4>Clean Arch, Multi-Tenancy &amp; Auth</h4><p>Hexagonal ports &amp; custom DI tokens (<code>S01</code>), <code>tenantId</code> isolation &amp; optimistic locking <code>409</code> (<code>S02</code>), global <code>APP_GUARD</code> JWT, refresh denylist &amp; policy RBAC (<code>S03</code>), <code>@nestjs/testing</code> E2E &amp; <code>@nestjs/throttler</code> (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M12 &middot; 4 Sessions</span><h4>Redis, Events, BullMQ &amp; SSRF</h4><p>Redis cache-aside, invalidation &amp; <code>autocannon</code> p95 benchmarks (<code>S01</code>), domain events (<code>S02</code>), BullMQ retries, backoff &amp; DLQ (<code>S03</code>), Transactional Outbox, HMAC webhooks &amp; SSRF defence (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M13 &middot; 4 Sessions</span><h4>Sockets, SSE, Resilience &amp; OTel</h4><p>Socket.IO auth, rooms &amp; Redis adapter (<code>S01</code>), SSE vs WebSockets vs polling (<code>S02</code>), modular monolith vs microservices &amp; circuit breakers (<code>S03</code>), <code>@nestjs/terminus</code>, memory-leak checks &amp; OpenTelemetry <code>traceparent</code> (<code>S04</code>).</p></div>
+            <div class="module-card"><span class="module-code">M14 &middot; 4 Sessions</span><h4><em>PulseDesk</em> SaaS Capstone</h4><p>Multi-tenant ADRs &amp; Compose scaffold (<code>S01</code>), tenant core, auth &amp; Redis cache (<code>S02</code>), BullMQ SLA worker, WebSockets &amp; E2E suite (<code>S03</code>), production demo, case study &amp; system design interview (<code>S04</code>). <em>Never skipped.</em></p></div>
+          </div>
+        </div>
+
+        <div class="tier-panel" role="tabpanel" id="ts-p4" aria-labelledby="ts-t4" hidden>
+          <div class="module-grid">
+            <div class="module-card"><span class="module-code">Zero Installs &middot; 10 Webhooks</span><h4>Audit ZumaMart Checkout Webhooks</h4><p>Inspect 10 realistic checkout webhook payloads live inside your offline browser workbench—separating 6 clean events (<code>₦1,410.00</code>) from 4 anomalies (<code>₦1,825.00</code>).</p></div>
+            <div class="module-card"><span class="module-code">4 Live TS Guards</span><h4>Signatures, Dupes, Negative &amp; NaN</h4><p>Toggle HMAC signature checks, <code>Set</code> idempotency deduplication, positive minor-unit validation, and strict payload parsing to watch anomalies get blocked live.</p></div>
+            <div class="module-card"><span class="module-code">8-Q Track Selector</span><h4>Personalised Entry &amp; Exemption Plan</h4><p>Match your exact starting point—<code>M00</code> Core, <code>M04</code> Strict TS (via <code>TS-EXEMPT-JS-ONLY</code>), Express (<code>TS-EXEMPT-CORE</code>), or NestJS 11 (<code>TS-EXEMPT-B1</code>)—with printed PDF summary.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">100% Backend &amp; Systems &middot; Zero Frontend</p>
+          <h2>Engineered for Real Backend Teams</h2>
+          <p class="lede">Every lab teaches production backend contracts, database correctness, concurrency, and security—without diluting time on CSS layouts or UI frameworks.</p>
+        </div>
+
+        <div class="pillars reveal">
+          <div class="pillar">
+            <h3>Strict TypeScript &amp; Clean Code</h3>
+            <p>Zero lazy <code>any</code>, discriminated unions, <code>Result&lt;T,E&gt;</code>, Zod boundary checks, TSDoc contracts, ESLint/Prettier hygiene, and Verify-First official docs &amp; AI audits.</p>
+          </div>
+          <div class="pillar">
+            <h3>Express 5, SQL/Prisma, MongoDB &amp; OWASP</h3>
+            <p>Build <em>PayBridge</em> with raw SQL + Prisma, ACID double-entry wallets, idempotency keys, NoSQLi defence, Argon2/JWT/OAuth2/OIDC, IDOR patching, and multi-stage non-root Docker.</p>
+          </div>
+          <div class="pillar">
+            <h3>Enterprise NestJS 11 &amp; Distributed Systems</h3>
+            <p>Build <em>PulseDesk</em> with Clean/Hexagonal Architecture, multi-tenancy, optimistic locking, Redis + <code>autocannon</code>, BullMQ/DLQ, Outbox/SSRF webhooks, Socket.IO, circuit breakers &amp; OTel.</p>
+          </div>
+        </div>
+
+        <div class="education-cta reveal" style="margin-top:32px;">
+          <h4>16 Free 3-Part AI-Proof Placement &amp; Exemption Gates</h4>
+          <p>Already know JavaScript, TypeScript, Express, SQL, or Docker? Take our free offline exemption gate after the trial (SHA-256 HTML exam &ge; 80% Attempt 1 + zero-dependency <code>.mjs</code> challenge + 5-min live no-AI defence): <strong><code>TS-EXEMPT-JS-ONLY</code></strong> jumps into <code>M04</code>, <strong><code>TS-EXEMPT-CORE</code></strong> jumps into <code>M05</code>, and <strong><code>TS-EXEMPT-B1</code></strong> jumps into <code>M10</code> NestJS 11. Capstones <code>M09</code> &amp; <code>M14</code> are never skipped.</p>
+          <div class="cta" style="justify-content:center;">
+            <a class="btn btn-primary" href="contact.html?topic=typescript">Book Free 45-Min TS Trial &rarr;</a>
+            <a class="btn btn-secondary" href="downloads/00_TS_Roadmaps_Overview.pdf" target="_blank" rel="noopener">All 5 Tracks Overview PDF</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow eyebrow-warm" id="ts-tuition-heading">Transparent Pricing &amp; Zero Lock-In</p>
+          <h2>Know Your Exact Tuition Liability Upfront</h2>
+          <p class="lede">Billed cleanly at <strong>₦12,000/hr base rate</strong> (<strong>₦18,000</strong> per structured 90-min session) with <strong>5h (₦55,000)</strong> and <strong>10h (₦105,000)</strong> prepaid packs saving up to <strong>12.5%</strong>. International learners may request USD / GBP rates directly.</p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="ts-tuition-heading" class="table-wrap reveal">
+          <table class="data-table">
+            <caption class="sr-only">Exact total tuition liability by selected TypeScript Backend coaching track</caption>
+            <thead>
+              <tr>
+                <th scope="col">Selected Track</th>
+                <th scope="col">Sessions &amp; Hours</th>
+                <th scope="col">Standard Total (₦12k/hr)</th>
+                <th scope="col">Best Prepaid Pack Total</th>
+                <th scope="col">Monthly Pace (2&times;90m/wk)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Track 1: Shared JS &amp; TS Core (M00–M04)</th>
+                <td>20 sessions &middot; 30 hrs (~10 wks)</td>
+                <td><strong>₦360,000</strong></td>
+                <td><strong>₦315,000</strong> (3&times;10h &middot; Save ₦45k)</td>
+                <td>₦144,000/mo (~₦126k w/ packs)</td>
+              </tr>
+              <tr>
+                <th scope="row">Track 2: Express Backend — Zero to L1 (M00–M09)</th>
+                <td>40 sessions &middot; 60 hrs (~5 mos)</td>
+                <td><strong>₦720,000</strong></td>
+                <td><strong>₦630,000</strong> (6&times;10h &middot; Save ₦90k)</td>
+                <td>₦144,000/mo (~₦126k w/ packs)</td>
+              </tr>
+              <tr>
+                <th scope="row">Track 2B: Fast-Track Express Only (M05–M09)</th>
+                <td>20 sessions &middot; 30 hrs (~2.5 mos)</td>
+                <td><strong>₦360,000</strong></td>
+                <td><strong>₦315,000</strong> (3&times;10h &middot; Save ₦45k)</td>
+                <td>₦144,000/mo (~₦126k w/ packs)</td>
+              </tr>
+              <tr>
+                <th scope="row">Track 3: Fast-Track Enterprise NestJS (M10–M14)</th>
+                <td>20 sessions &middot; 30 hrs (~2.5 mos)</td>
+                <td><strong>₦360,000</strong></td>
+                <td><strong>₦315,000</strong> (3&times;10h &middot; Save ₦45k)</td>
+                <td>₦144,000/mo (~₦126k w/ packs)</td>
+              </tr>
+              <tr>
+                <th scope="row">Track 4: Complete Zero-to-Senior Backend (M00–M14)</th>
+                <td>60 sessions &middot; 90 hrs (~7.5 mos)</td>
+                <td><strong>₦1,080,000</strong></td>
+                <td><strong>₦945,000</strong> (9&times;10h &middot; Save ₦135k)</td>
+                <td>₦144,000/mo (~₦126k w/ packs)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="downloads-grid reveal" style="margin-top:28px;">
+          <a class="download-card" href="downloads/LogicBase_TypeScript_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">
+            <span class="dl-tag">Free PDF &middot; Full Pricing</span>
+            <strong>TypeScript Programme &amp; Tuition Guide</strong>
+            <span class="small">Side-by-side track totals, prepaid pack mixes, module pricing, and hardware guide.</span>
+            <span class="link">Open Brochure PDF &rarr;</span>
+          </a>
+          <a class="download-card" href="downloads/00_TS_Roadmaps_Overview.pdf" target="_blank" rel="noopener">
+            <span class="dl-tag">Free PDF &middot; All 60 Sessions</span>
+            <strong>TypeScript Track Comparison Map</strong>
+            <span class="small">Visual flowchart comparing Core (20), Express (40/20), NestJS (20) &amp; Complete (60).</span>
+            <span class="link">Open Overview PDF &rarr;</span>
+          </a>
+          <a class="download-card" href="downloads/02_EXPRESS_Practical_Node_Backend_Track.pdf" target="_blank" rel="noopener">
+            <span class="dl-tag">Free PDF &middot; 40 / 20 Labs</span>
+            <strong>Express 5 Backend Track Roadmap</strong>
+            <span class="small">Zod, Pino, SQL/Prisma, MongoDB, Argon2/JWT/OWASP, Docker &amp; PayBridge Capstone.</span>
+            <span class="link">Open Express PDF &rarr;</span>
+          </a>
+          <a class="download-card" href="downloads/03_NESTJS_Enterprise_Distributed_Systems_Track.pdf" target="_blank" rel="noopener">
+            <span class="dl-tag">Free PDF &middot; 20 Labs</span>
+            <strong>Enterprise NestJS 11 Roadmap</strong>
+            <span class="small">Clean Arch, multi-tenancy, Redis, BullMQ, Outbox/SSRF, Sockets &amp; PulseDesk Capstone.</span>
+            <span class="link">Open NestJS PDF &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Common Questions</p>
+          <h2>Everything TypeScript Backend learners ask</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <span>Do I need prior coding—or can I skip ahead if I know JavaScript or Express?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
+              Complete beginners start calmly at <code>M00-S01</code> with zero prior experience required. Experienced JS devs can pass <strong><code>TS-EXEMPT-JS-ONLY</code></strong> to enter <code>M04</code> Strict TypeScript; TS devs pass <strong><code>TS-EXEMPT-CORE</code></strong> to enter <code>M05</code> Express; and REST/SQL/Docker devs pass <strong><code>TS-EXEMPT-B1</code></strong> to jump straight into <code>M10</code> NestJS 11. All 16 placement gates are free after the trial (capstones <code>M09</code> &amp; <code>M14</code> are always built live).
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <span>Why is there zero frontend (no HTML/CSS/React) in this course?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
+              Keeping 100% of our 90 live hours on backend &amp; distributed systems guarantees depth over shallow full-stack cramming—and ensures every session stays inside genuine practising-engineer mastery. You still master HTTP semantics, OpenAPI 3.1 contracts, CORS, cookie/Bearer auth trade-offs, SSE, and WebSockets consumed by <em>any</em> frontend or mobile app.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <span>Do I have to pay the entire track cost upfront?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
+              Never. Pay <strong>session-by-session</strong> (₦18,000 per 90-min call), <strong>module-by-module</strong> (₦54,000 for 3-sess., ₦72,000 for 4-sess., or ₦108,000 for 6-sess. <code>M04</code>), or save up to 12.5% with optional <strong>5h (₦55,000)</strong> and <strong>10h (₦105,000)</strong> packs. At 1 steady call/week, spend is around ₦66,000–₦72,000/month.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <span>What laptop and software tools do I need?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
+              Any Windows 10/11, macOS 12+, or Linux laptop with <strong>8 GB+ RAM</strong> (16 GB &amp; 40 GB SSD comfortable for Docker Compose + Postgres + Redis in <code>M09</code> &amp; <code>M14</code>). All tools—Node.js 22/24 LTS, TypeScript, VS Code, Git, Express 5, Prisma, SQLite/PostgreSQL, MongoDB, NestJS 11, Redis, BullMQ, <code>autocannon</code>, and Docker—are 100% free.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-trigger">
+              <span>How do offline lab checks and GitHub portfolios work without paid CI?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-details-body">
+              In Session 1 you create one normal GitHub repo (<code>my-typescript-journey</code>). Every session bundle includes a zero-dependency Node.js verifier (<code>check_M##_S##.mjs</code>) that tests your code, edge cases, and TSDoc locally before you commit and push cleanly.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand-name">Logicbase Software &amp; Educational Services</p>
+        <p class="small">Global 1-to-1 lab-first technical coaching &amp; dependable custom software engineering.</p>
+      </div>
+
+      <div class="footer-links" aria-label="Learn With Me">
+        <a href="courses.html">All 1-to-1 Courses</a>
+        <a href="cybersecurity.html">Cybersecurity Academy</a>
+        <a href="python.html">Python, Data &amp; Backend</a>
+        <a href="typescript.html">TypeScript &amp; Node.js Backend</a>
+        <a href="isc2-cc.html">ISC2 CC Exam Prep</a>
+        <a href="chess-and-strategy.html">Chess &amp; Strategy</a>
+        <a href="track-selector.html">Cyber Track Matcher</a>
+      </div>
+
+      <div class="footer-links" aria-label="Hire &amp; Resources">
+        <a href="software.html">Software Studio (Hire Me)</a>
+        <a href="downloads/LogicBase_TypeScript_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">TypeScript Tuition PDF</a>
+        <a href="downloads/LogicBase_Python_1to1_Programme_Guide.pdf" target="_blank" rel="noopener">Python Tuition PDF</a>
+        <a href="downloads/LogicBase_1to1_Programme_and_Pricing_Guide.pdf" target="_blank" rel="noopener">Cybersecurity PDF</a>
+        <a href="about.html">About Adewale</a>
+        <a href="contact.html">Book a Call / Contact</a>
+      </div>
+    </div>
+
+    <p class="small copyright">&copy; 2026 Logicbase Software &amp; Educational Services &middot; Worldwide 1-to-1 Coaching &amp; Remote Engineering</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
