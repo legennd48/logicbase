@@ -63,7 +63,7 @@ def _icon(name: str, size: int = 20, cls: str = "") -> str:
 
 def _render_header(slug: str) -> str:
     courses_active = slug in {
-        "courses.html", "cybersecurity.html", "python.html",
+        "courses.html", "cybersecurity.html", "python.html", "typescript.html",
         "isc2-cc.html", "chess-and-strategy.html", "track-selector.html",
     }
     trigger_cls = "nav-dropdown-trigger is-current" if courses_active else "nav-dropdown-trigger"
@@ -72,7 +72,7 @@ def _render_header(slug: str) -> str:
   <header class="nav-shell">
     <div class="container nav">
       <div class="brand">
-        <a href="index.html" aria-label="Logicbase Home">
+        <a href="{BASE_URL}/" aria-label="Logicbase Home">
           {_logo_picture(fetch_high=True)}
         </a>
         <span class="sr-only">Logicbase Software &amp; 1-to-1 Education</span>
