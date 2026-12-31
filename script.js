@@ -208,7 +208,7 @@ const INTENT_LABELS = {
   isc2: 'ISC2 CC 23-Session Exam Prep (45-Min Trial)',
   uni: 'University / Coursework Lab Support (1-to-1)',
   chess: 'Chess, Board Games & Young Learners (1-to-1)',
-  upcoming: 'Future 1-to-1 Technical Courses Interest List',
+  n8n: 'n8n & AI Workflow Automation (Free 45-Min Trial or Done-For-You)',
   software: 'Custom Software Engineering Project'
 };
 
@@ -234,8 +234,8 @@ if (contactForm) {
       msgEl.value = 'Hi Adewale, I would like to book a 45-minute trial session for the 23-session ISC2 CC Exam Prep Path.';
     } else if (topic === 'chess') {
       msgEl.value = 'Hi Adewale, I am interested in 1-to-1 Chess / Strategy Board Games coaching.';
-    } else if (topic === 'upcoming') {
-      msgEl.value = 'Hi Adewale, please notify me when new structured 1-to-1 engineering tracks launch at Logicbase.';
+    } else if (topic === 'n8n') {
+      msgEl.value = 'Hi Adewale, I would like to book the free 45-minute n8n & AI Workflow Automation trial session (Operation Lead Flood), or discuss a done-for-you workflow build.';
     } else if (topic === 'software') {
       msgEl.value = 'Hi Adewale, I would like to discuss a custom software engineering or EdTech build.';
     }
